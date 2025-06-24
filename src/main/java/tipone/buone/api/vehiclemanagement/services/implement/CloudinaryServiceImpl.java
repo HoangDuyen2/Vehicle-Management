@@ -17,7 +17,7 @@ public class CloudinaryServiceImpl implements CloudinaryService {
     private final Cloudinary cloudinary;
 
     @Override
-    public void deleteImage(String imageId) throws IOException {
+    public void deleteFile(String imageId) throws IOException {
         cloudinary.uploader().destroy(imageId, ObjectUtils.emptyMap());
     }
 
