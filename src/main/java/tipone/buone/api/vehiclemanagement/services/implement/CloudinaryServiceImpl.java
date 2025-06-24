@@ -17,13 +17,13 @@ public class CloudinaryServiceImpl implements CloudinaryService {
     private final Cloudinary cloudinary;
 
     @Override
-    public void deleteFile(String imageId) throws IOException {
-        cloudinary.uploader().destroy(imageId, ObjectUtils.emptyMap());
+    public void deleteFile(String fileId) throws IOException {
+        cloudinary.uploader().destroy(fileId, ObjectUtils.emptyMap());
     }
 
     @Override
     public String uploadFile(MultipartFile file) throws IOException {
-        Map<?,?> imagePath = cloudinary.uploader().upload(file.getBytes(),ObjectUtils.emptyMap());
-        return imagePath.get("url").toString();
+        Map<?,?> filePath = cloudinary.uploader().upload(file.getBytes(),ObjectUtils.emptyMap());
+        return filePath.get("url").toString();
     }
 }
