@@ -1,5 +1,6 @@
 package tipone.buone.api.vehiclemanagement.common.constants;
 
+import tipone.buone.api.vehiclemanagement.exceptions.EntityPrefixNotFoundException;
 import tipone.buone.api.vehiclemanagement.models.entities.Product;
 
 import java.util.HashMap;
@@ -13,6 +14,10 @@ public class PrefixEntityConstant {
     }
 
     public static String getPrefix(Class<?> className){
-        return PREFIX_MAP.getOrDefault(className, "PRE_");
+        String prefix = PREFIX_MAP.get(className);
+        if(prefix == null){
+            throw new EntityPrefixNotFoundException(MessageConstant.ERROR_NOT_FOUND_PREFIX_ENTITY);
+        }
+        return prefix;
     }
 }
