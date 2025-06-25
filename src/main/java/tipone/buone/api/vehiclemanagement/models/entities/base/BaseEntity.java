@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import tipone.buone.api.vehiclemanagement.common.constants.PrefixEntityConstant;
+import tipone.buone.api.vehiclemanagement.common.utils.Util;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -24,14 +24,10 @@ public abstract class BaseEntity {
     @Column(name = "update_at", nullable = false)
     private LocalDateTime updateAt;
 
-    public static String generatedUUIDWithPrefix(String prefix){
-        return prefix + UUID.randomUUID();
-    }
-
     @PrePersist
     protected void setGeneratedIdIfAbsent(){
         if (this.id == null){
-            this.id = generatedUUIDWithPrefix(PrefixEntityConstant.getPrefix(this.getClass()));
+            this.id = Util.getPrefix(this.getClass()) + UUID.randomUUID();
         }
     }
 }
