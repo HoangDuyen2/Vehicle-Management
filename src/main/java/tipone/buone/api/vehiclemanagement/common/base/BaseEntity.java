@@ -1,4 +1,4 @@
-package tipone.buone.api.vehiclemanagement.models.entities.base;
+package tipone.buone.api.vehiclemanagement.common.base;
 
 import jakarta.persistence.*;
 import lombok.Data;
