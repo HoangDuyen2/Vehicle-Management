@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
-import tipone.buone.api.vehiclemanagement.exceptions.ExceptionResponse;
+import tipone.buone.api.vehiclemanagement.common.base.ExceptionResponse;
 import org.springframework.security.access.AccessDeniedException;
-import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 
 @RestControllerAdvice
 @Slf4j
@@ -57,9 +59,8 @@ public class GlobalExceptionHandler {
     }
 
     private ExceptionResponse buildErrorResponse(ErrorCode errorCode, String path, Object message) {
-        String formattedTimestamp = Constant.ISO_VIETNAM_FORMATTER.format(Instant.now());
         return ExceptionResponse.builder()
-                .timestamp(formattedTimestamp)
+                .timestamp(ZonedDateTime.now(ZoneId.of(Constant.TIMEZONE_VIETNAM)).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
                 .path(path)
                 .code(errorCode.getHttpStatusCode())
                 .status(errorCode.name())
