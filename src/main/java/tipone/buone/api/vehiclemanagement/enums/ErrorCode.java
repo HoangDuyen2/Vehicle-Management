@@ -34,15 +34,15 @@ public enum ErrorCode {
     RESOURCE_ALREADY_EXISTS("%s already exists", HttpStatus.CONFLICT),
 
     // === 5. External Services / Upload Errors ===
-    UPLOAD_FAILED("Failed to upload file", HttpStatus.SERVICE_UNAVAILABLE),
-    MAIL_SEND_FAILED("Failed to send email", HttpStatus.BAD_GATEWAY),
-    OTP_SEND_FAILED("Failed to send OTP", HttpStatus.BAD_GATEWAY),
+    UPLOAD_FAILED("Failed to upload file", HttpStatus.NOT_IMPLEMENTED),
+    MAIL_SEND_FAILED("Failed to send email", HttpStatus.NOT_IMPLEMENTED),
+    OTP_SEND_FAILED("Failed to send OTP", HttpStatus.NOT_IMPLEMENTED),
     EXTERNAL_SERVICE_ERROR("External service failed: %s", HttpStatus.BAD_GATEWAY),
 
     // === 9. System & Uncategorized ===
     NOT_IMPLEMENTED("Feature not implemented", HttpStatus.NOT_IMPLEMENTED),
-    DATABASE_ERROR("Database error", HttpStatus.SERVICE_UNAVAILABLE),
-    UNCATEGORIZED_EXCEPTION("Unexpected error occurred", HttpStatus.SERVICE_UNAVAILABLE);
+    DATABASE_ERROR("Database error", HttpStatus.NOT_IMPLEMENTED),
+    UNCATEGORIZED_EXCEPTION("Unexpected error occurred", HttpStatus.NOT_IMPLEMENTED);
 
 
     private final String message;
