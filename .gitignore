@@ -33,6 +33,6 @@ build/
 .vscode/
 
 ### Project ###
-src/main/resources/logs
+logs
 envs/*
 !envs/.env.template
