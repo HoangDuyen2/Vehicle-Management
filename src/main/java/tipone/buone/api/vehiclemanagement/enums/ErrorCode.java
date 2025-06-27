@@ -23,7 +23,7 @@ public enum ErrorCode {
     INVALID_OTP("OTP is invalid", HttpStatus.BAD_REQUEST),
 
     // === 3. Business Logic Errors ===
-    OPERATION_NOT_ALLOWED("Operation is not allowed", HttpStatus.BAD_REQUEST),
+    OPERATION_NOT_ALLOWED("Operation is not allowed", HttpStatus.NOT_ACCEPTABLE ),
     INSUFFICIENT_STOCK("Insufficient stock for product %s", HttpStatus.CONFLICT),
     ACCOUNT_HAS_ORDERS("Account has orders and cannot be deleted", HttpStatus.CONFLICT),
     CATEGORY_HAS_PRODUCTS("Please delete related products before deleting the category", HttpStatus.CONFLICT),
@@ -34,15 +34,15 @@ public enum ErrorCode {
     RESOURCE_ALREADY_EXISTS("%s already exists", HttpStatus.CONFLICT),
 
     // === 5. External Services / Upload Errors ===
-    UPLOAD_FAILED("Failed to upload file", HttpStatus.INTERNAL_SERVER_ERROR),
-    MAIL_SEND_FAILED("Failed to send email", HttpStatus.INTERNAL_SERVER_ERROR),
-    OTP_SEND_FAILED("Failed to send OTP", HttpStatus.INTERNAL_SERVER_ERROR),
+    UPLOAD_FAILED("Failed to upload file", HttpStatus.SERVICE_UNAVAILABLE),
+    MAIL_SEND_FAILED("Failed to send email", HttpStatus.BAD_GATEWAY),
+    OTP_SEND_FAILED("Failed to send OTP", HttpStatus.BAD_GATEWAY),
     EXTERNAL_SERVICE_ERROR("External service failed: %s", HttpStatus.BAD_GATEWAY),
 
     // === 9. System & Uncategorized ===
     NOT_IMPLEMENTED("Feature not implemented", HttpStatus.NOT_IMPLEMENTED),
-    DATABASE_ERROR("Database error", HttpStatus.BAD_REQUEST),
-    UNCATEGORIZED_EXCEPTION("Unexpected error occurred", HttpStatus.BAD_REQUEST);
+    DATABASE_ERROR("Database error", HttpStatus.SERVICE_UNAVAILABLE),
+    UNCATEGORIZED_EXCEPTION("Unexpected error occurred", HttpStatus.SERVICE_UNAVAILABLE);
 
 
     private final String message;
