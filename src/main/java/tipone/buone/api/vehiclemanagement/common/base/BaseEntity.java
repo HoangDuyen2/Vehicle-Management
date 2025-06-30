@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import tipone.buone.api.vehiclemanagement.common.utils.RandomUtil;
 import tipone.buone.api.vehiclemanagement.common.utils.Util;
 
 import java.time.LocalDateTime;
@@ -27,7 +26,7 @@ public abstract class BaseEntity {
     @PrePersist
     protected void setGeneratedIdIfAbsent(){
         if (this.id == null){
-            this.id = Util.getPrefix(this.getClass()) + RandomUtil.randomAlphaNumber(8);
+            this.id = Util.getPrefix(this.getClass()) + Util.randomAlphaNumber(8);
         }
     }
 }
