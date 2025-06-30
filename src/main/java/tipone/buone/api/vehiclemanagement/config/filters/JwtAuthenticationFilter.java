@@ -10,12 +10,11 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
 
 @Component
 @RequiredArgsConstructor
@@ -23,17 +22,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
 
-    private final List<String> publicEndpoints = Arrays.asList(
-            "/auth/login",
-            "/auth/register",
-            "/swagger-ui.html",
-            "/v3/api-docs"
-    );
-
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
         String path = request.getRequestURI();
-        return publicEndpoints.stream().anyMatch(path::startsWith);
+        return Constant.PUBLIC_ENDPOINTS.stream().anyMatch(path::startsWith);
     }
 
     @Override

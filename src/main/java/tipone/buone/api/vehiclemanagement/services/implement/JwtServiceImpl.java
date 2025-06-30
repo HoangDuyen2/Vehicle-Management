@@ -49,7 +49,7 @@ public class JwtServiceImpl implements JwtService {
             extractClaims(token);
             return true;
         } catch (JwtException | IllegalArgumentException e) {
-            log.error("Fail to validate token: {}", e.getMessage());
+            log.error("Fail to validate token: {}", e.getMessage(), e);
             return false;
         }
     }
