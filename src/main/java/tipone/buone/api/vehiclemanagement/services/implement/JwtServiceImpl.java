@@ -5,6 +5,7 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
@@ -14,10 +15,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 @Service
+@Slf4j
 public class JwtServiceImpl implements JwtService {
     private final SecretKey key;
 
-    public JwtServiceImpl(@Value("${jwt.secret}") String SECRET_KEY){
+    public JwtServiceImpl(@Value("${JWT_SECRET}") String SECRET_KEY){
         this.key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
     }
 
@@ -47,6 +49,7 @@ public class JwtServiceImpl implements JwtService {
             extractClaims(token);
             return true;
         } catch (JwtException | IllegalArgumentException e) {
+            log.error("Fail to validate token: {}", e.getMessage());
             return false;
         }
     }
