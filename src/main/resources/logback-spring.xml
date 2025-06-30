@@ -69,12 +69,12 @@
     </logger>
 
     <!-- Logger for service -->
-    <logger name="tipone.buone.api.vehiclemanagement.service" level="DEBUG" additivity="false">
+    <logger name="tipone.buone.api.vehiclemanagement.services" level="DEBUG" additivity="false">
         <appender-ref ref="SERVICE_LOG"/>
     </logger>
 
     <!-- Logger for repository -->
-    <logger name="tipone.buone.api.vehiclemanagement.repository" level="DEBUG" additivity="false">
+    <logger name="tipone.buone.api.vehiclemanagement.repositories" level="DEBUG" additivity="false">
         <appender-ref ref="REPOSITORY_LOG"/>
     </logger>
 

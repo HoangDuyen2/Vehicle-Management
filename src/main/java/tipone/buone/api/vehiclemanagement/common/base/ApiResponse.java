@@ -1,4 +1,4 @@
-package tipone.buone.api.vehiclemanagement.models.dto;
+package tipone.buone.api.vehiclemanagement.common.base;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -42,8 +42,8 @@ public enum ErrorCode {
     // === 9. System & Uncategorized ===
     NOT_IMPLEMENTED("Feature not implemented", HttpStatus.NOT_IMPLEMENTED),
     DATABASE_ERROR("Database error", HttpStatus.NOT_IMPLEMENTED),
-    UNCATEGORIZED_EXCEPTION("Unexpected error occurred", HttpStatus.NOT_IMPLEMENTED);
-
+    UNCATEGORIZED_EXCEPTION("Unexpected error occurred", HttpStatus.NOT_IMPLEMENTED),
+    GENERATE_TOKEN_EXCEPTION("Failed to generate token", HttpStatus.NOT_IMPLEMENTED);
 
     private final String message;
     private final HttpStatus httpStatus;

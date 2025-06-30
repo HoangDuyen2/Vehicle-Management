@@ -6,6 +6,5 @@ import tipone.buone.api.vehiclemanagement.models.entities.User;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
-
     UserDTO toDTO(User user);
 }

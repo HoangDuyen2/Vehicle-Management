@@ -10,6 +10,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfigurationSource;
 import tipone.buone.api.vehiclemanagement.config.filters.JwtAuthenticationFilter;
+import tipone.buone.api.vehiclemanagement.exceptions.handlers.CustomAccessDeniedHandler;
+import tipone.buone.api.vehiclemanagement.exceptions.handlers.CustomAuthenticationEntryPoint;
 
 @Configuration
 @EnableMethodSecurity

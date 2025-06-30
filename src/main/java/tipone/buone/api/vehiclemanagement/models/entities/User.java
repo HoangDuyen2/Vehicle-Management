@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 import tipone.buone.api.vehiclemanagement.enums.Role;
-import tipone.buone.api.vehiclemanagement.models.entities.base.BaseEntity;
 
 @Entity
 @Table(name = "users")
