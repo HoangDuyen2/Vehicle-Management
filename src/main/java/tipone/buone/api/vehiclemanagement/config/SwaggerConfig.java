@@ -1,8 +1,10 @@
 package tipone.buone.api.vehiclemanagement.config;
 
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -17,6 +19,12 @@ public class SwaggerConfig {
                         .description("The API service application was built by the Interns of TIP")
                         .version("1.0")
                         .contact(new Contact()
-                                .name("Vehicle Management API")));
+                                .name("Vehicle Management API")))
+                .components(new Components()
+                                .addSecuritySchemes("JWT", new SecurityScheme()
+                                                                    .name("Authorization")
+                                                                    .type(SecurityScheme.Type.HTTP)
+                                                                    .scheme("bearer")
+                                                                    .bearerFormat("JWT")));
     }
 }
