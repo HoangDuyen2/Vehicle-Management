@@ -15,12 +15,6 @@ public enum ErrorCode {
 
     // === 2. Validation Errors ===
     VALIDATION_ERROR("Invalid input data", HttpStatus.BAD_REQUEST),
-    USERNAME_INVALID("Username is invalid or too short", HttpStatus.BAD_REQUEST),
-    PASSWORD_INVALID("Password is invalid or too short", HttpStatus.BAD_REQUEST),
-    EMAIL_INVALID("Email is blank or has invalid format", HttpStatus.BAD_REQUEST),
-    PHONE_INVALID("Phone number is blank or has invalid format", HttpStatus.BAD_REQUEST),
-    ADDRESS_INVALID("Address must not be blank", HttpStatus.BAD_REQUEST),
-    INVALID_OTP("OTP is invalid", HttpStatus.BAD_REQUEST),
 
     // === 3. Business Logic Errors ===
     OPERATION_NOT_ALLOWED("Operation is not allowed", HttpStatus.NOT_ACCEPTABLE ),
@@ -35,8 +29,8 @@ public enum ErrorCode {
 
     // === 5. External Services / Upload Errors ===
     UPLOAD_FAILED("Failed to upload file", HttpStatus.NOT_IMPLEMENTED),
-    MAIL_SEND_FAILED("Failed to send email", HttpStatus.NOT_IMPLEMENTED),
-    OTP_SEND_FAILED("Failed to send OTP", HttpStatus.NOT_IMPLEMENTED),
+    MAIL_SEND_FAILED("Failed to send email", HttpStatus.SERVICE_UNAVAILABLE),
+    OTP_SEND_FAILED("Failed to send OTP", HttpStatus.SERVICE_UNAVAILABLE),
     EXTERNAL_SERVICE_ERROR("External service failed: %s", HttpStatus.BAD_GATEWAY),
 
     // === 9. System & Uncategorized ===

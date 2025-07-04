@@ -3,6 +3,7 @@ package tipone.buone.api.vehiclemanagement.exceptions.handlers;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -11,9 +12,10 @@ import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.common.base.ExceptionResponse;
 import org.springframework.security.access.AccessDeniedException;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 @Slf4j
@@ -36,21 +38,17 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ExceptionResponse> handleValidation(MethodArgumentNotValidException exception, HttpServletRequest request) {
-        ErrorCode errorCode = ErrorCode.VALIDATION_ERROR;
-        String message = "Validation failed.";
-
-        if (!exception.getBindingResult().getFieldErrors().isEmpty()) {
-            var fieldError = exception.getBindingResult().getFieldErrors().get(0);
-            String rawMessage = fieldError.getDefaultMessage();
-            try {
-                errorCode = ErrorCode.valueOf(rawMessage);
-                message = errorCode.getMessage();
-            } catch (IllegalArgumentException ex) {
-                message = String.format("Field %s %s", fieldError.getField(), rawMessage);
-            }
-        }
-        return buildResponseEntity(errorCode, request.getRequestURI(), message);
+    public ResponseEntity<ExceptionResponse> handleValidationErrors(
+            MethodArgumentNotValidException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, String> messages = ex.getBindingResult().getFieldErrors().stream()
+                .collect(Collectors.toMap(
+                        FieldError::getField,
+                        FieldError::getDefaultMessage,
+                        (msg1, msg2) -> msg1
+                ));
+        return buildResponseEntity(ErrorCode.VALIDATION_ERROR, request.getRequestURI(), messages);
     }
 
     private ResponseEntity<ExceptionResponse> buildResponseEntity(ErrorCode errorCode, String path, Object message) {
@@ -60,7 +58,7 @@ public class GlobalExceptionHandler {
 
     private ExceptionResponse buildErrorResponse(ErrorCode errorCode, String path, Object message) {
         return ExceptionResponse.builder()
-                .timestamp(ZonedDateTime.now(ZoneId.of(Constant.TIMEZONE_VIETNAM)).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
+                .timestamp(LocalDateTime.now(ZoneId.of(Constant.TIMEZONE_VIETNAM)))
                 .path(path)
                 .code(errorCode.getHttpStatusCode())
                 .status(errorCode.name())
