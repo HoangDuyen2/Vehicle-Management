@@ -9,7 +9,7 @@ public enum ErrorCode {
     // === 1. Authentication & Authorization ===
     UNAUTHENTICATED("Unauthenticated", HttpStatus.UNAUTHORIZED),
     UNAUTHORIZED("You do not have permission", HttpStatus.FORBIDDEN),
-    INVALID_CREDENTIALS("Username or password is incorrect", HttpStatus.UNAUTHORIZED),
+    INVALID_CREDENTIALS("Email or password is incorrect", HttpStatus.UNAUTHORIZED),
     ACCOUNT_LOCKED("Your account is locked", HttpStatus.UNAUTHORIZED),
     UNVERIFIED_ACCOUNT("Account is not verified", HttpStatus.UNAUTHORIZED),
 

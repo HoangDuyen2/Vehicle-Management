@@ -14,7 +14,8 @@ import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
-import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -34,12 +35,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = jwtService.getToken(request);
         if (token != null && jwtService.validateToken(token)) {
             String userId = jwtService.extractId(token);
-            String role = jwtService.extractRole(token);
+            List<String> roles = jwtService.extractRoles(token);
+            List<SimpleGrantedAuthority> authorities = roles.stream()
+                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                    .collect(Collectors.toList());
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(
                             userId,
                             null,
-                            Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role))
+                            authorities
                     );
             SecurityContextHolder.getContext().setAuthentication(authentication);
         }

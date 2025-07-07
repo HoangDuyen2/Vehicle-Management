@@ -12,7 +12,7 @@ import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
-import java.util.Date;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -24,10 +24,10 @@ public class JwtServiceImpl implements JwtService {
     }
 
     @Override
-    public String generateToken(String id, String role) {
+    public String generateToken(String id, List<String> roles) {
         return Jwts.builder()
                 .subject(id)
-                .claim("role", role)
+                .claim("roles", roles)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 3600000))
                 .signWith(key)
@@ -69,8 +69,7 @@ public class JwtServiceImpl implements JwtService {
     }
 
     @Override
-    public String extractRole(String token) {
-        return extractClaims(token).get("role", String.class);
+    public List<String> extractRoles(String token) {
+        return extractClaims(token).get("roles", List.class);
     }
-
 }
