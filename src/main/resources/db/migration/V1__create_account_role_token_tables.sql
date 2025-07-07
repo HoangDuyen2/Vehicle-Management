@@ -1,5 +1,5 @@
 CREATE TABLE roles (
-    id VARCHAR(60) PRIMARY KEY,
+    id VARCHAR(20) PRIMARY KEY,
     name VARCHAR(255) NOT NULL UNIQUE,
     description TEXT,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -7,28 +7,28 @@ CREATE TABLE roles (
 );
 
 CREATE TABLE accounts (
-    id VARCHAR(60) PRIMARY KEY,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
+    id VARCHAR(20) PRIMARY KEY,
+    email VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(50) NOT NULL,
     is_active TINYINT(1) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE accounts_roles (
-    account_id VARCHAR(60) NOT NULL,
-    role_id VARCHAR(60) NOT NULL,
+    account_id VARCHAR(20) NOT NULL,
+    role_id VARCHAR(20) NOT NULL,
     PRIMARY KEY (account_id, role_id),
     FOREIGN KEY (account_id) REFERENCES accounts(id),
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );
 
 CREATE TABLE refresh_tokens (
-    id VARCHAR(60) PRIMARY KEY,
-    account_id VARCHAR(60) UNIQUE,
+    id VARCHAR(20) PRIMARY KEY,
+    account_id VARCHAR(20) UNIQUE,
     expired_time TIMESTAMP NOT NULL,
     is_revoked TINYINT(1),
-    refresh_token VARCHAR(255) NOT NULL UNIQUE,
+    refresh_token VARCHAR(60) NOT NULL UNIQUE,
     revoked_at TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

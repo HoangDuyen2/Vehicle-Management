@@ -8,18 +8,16 @@ import lombok.NoArgsConstructor;
 import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 import java.util.Set;
 
-@Entity
-@Table(name = "accounts")
+@Entity(name = "accounts")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class Account extends BaseEntity {
-
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(50)")
     private String email;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "VARCHAR(50)")
     private String password;
 
     @Column(name = "is_active")

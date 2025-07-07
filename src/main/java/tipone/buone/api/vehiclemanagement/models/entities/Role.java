@@ -10,16 +10,14 @@ import tipone.buone.api.vehiclemanagement.enums.RoleType;
 
 import java.util.Set;
 
-@Entity
-@Table(name = "roles")
+@Entity(name = "roles")
 @Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Role extends BaseEntity {
-
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, columnDefinition = "VARCHAR(255)")
     private RoleType name;
 
     @Column(columnDefinition = "TEXT")
@@ -28,4 +26,3 @@ public class Role extends BaseEntity {
     @ManyToMany(mappedBy = "roles", fetch = FetchType.LAZY)
     private Set<Account> accounts;
 }
-

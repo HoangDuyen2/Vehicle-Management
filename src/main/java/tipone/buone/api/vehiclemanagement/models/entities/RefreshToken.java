@@ -9,14 +9,12 @@ import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "refresh_tokens")
+@Entity(name = "refresh_tokens")
 @Builder
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class RefreshToken extends BaseEntity {
-
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "account_id", nullable = false, unique = true)
     private Account account;
@@ -27,7 +25,7 @@ public class RefreshToken extends BaseEntity {
     @Column(name = "is_revoked")
     private boolean isRevoked;
 
-    @Column(name = "refresh_token", unique = true, nullable = false)
+    @Column(name = "refresh_token", columnDefinition = "VARCHAR(60)", unique = true, nullable = false)
     private String refreshToken;
 
     @Column(name = "revoked_at")

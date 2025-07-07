@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 public abstract class BaseEntity {
     @Id
-    @Column(name = "id", updatable = false, columnDefinition = "VARCHAR(60)", nullable = false)
+    @Column(name = "id", updatable = false, columnDefinition = "VARCHAR(20)", nullable = false)
     private String id;
 
     @CreationTimestamp
@@ -21,7 +21,7 @@ public abstract class BaseEntity {
 
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updateAt;
+    private LocalDateTime updatedAt;
 
     @PrePersist
     protected void setGeneratedIdIfAbsent(){
