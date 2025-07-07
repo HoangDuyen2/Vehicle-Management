@@ -2,8 +2,11 @@ package tipone.buone.api.vehiclemanagement.common.constants;
 
 public class MessageConstant {
     public static final String ERROR_NOT_FOUND_PREFIX_ENTITY = "Not found prefix entity";
-    public static final String USERNAME_REGEX = "^[a-zA-Z0-9_]{4,20}$";
-    public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{6,50}$";
+    public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
+    public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
+
+    public static final String INVALID_EMAIL = "Email cannot be empty and must be valid.";
+    public static final String INVALID_PASSWORD = "Password must be 8–50 chars with uppercase, lowercase and number.";
 
     public static final String LOGIN_SUCCESS = "Login successful";
     public static final String REGISTER_SUCCESS = "Registration successful";

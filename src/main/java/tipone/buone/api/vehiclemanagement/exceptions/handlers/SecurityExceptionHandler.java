@@ -14,11 +14,9 @@ import org.springframework.stereotype.Component;
 import tipone.buone.api.vehiclemanagement.common.base.ExceptionResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
-
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Component
 @RequiredArgsConstructor
@@ -45,7 +43,7 @@ public class SecurityExceptionHandler implements AuthenticationEntryPoint, Acces
                                        HttpStatus httpStatus,
                                        String errorMessage) throws IOException {
         ExceptionResponse exceptionResponse = ExceptionResponse.builder()
-                .timestamp(ZonedDateTime.now(ZoneId.of(Constant.TIMEZONE_VIETNAM)).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
+                .timestamp(LocalDateTime.now(ZoneId.of(Constant.TIMEZONE_VIETNAM)))
                 .path(request.getRequestURI())
                 .code(httpStatus.value())
                 .status(httpStatus.name())
