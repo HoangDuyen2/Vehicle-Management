@@ -11,4 +11,7 @@ public class MessageConstant {
     public static final String LOGIN_SUCCESS = "Login successful";
     public static final String REGISTER_SUCCESS = "Registration successful";
     public static final String USER_FOUND_SUCCESS = "User found successfully";
+    public static final String RESEND_OTP_SUCCESS = "Verification code has been sent to your email.";
+    public static final String VERIFY_SUCCESS = "OTP verified successfully.";
+    public static final String RESET_PASSWORD_SUCCESS = "Password has been reset successfully.";
 }
