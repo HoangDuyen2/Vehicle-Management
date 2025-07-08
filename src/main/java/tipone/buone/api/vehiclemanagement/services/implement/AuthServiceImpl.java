@@ -11,7 +11,6 @@ import tipone.buone.api.vehiclemanagement.models.dto.LoginRequestDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.LoginResponseDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Account;
 import tipone.buone.api.vehiclemanagement.models.entities.RefreshToken;
-import tipone.buone.api.vehiclemanagement.models.entities.Role;
 import tipone.buone.api.vehiclemanagement.models.mappers.AccountMapper;
 import tipone.buone.api.vehiclemanagement.repositories.AccountRepository;
 import tipone.buone.api.vehiclemanagement.repositories.RefreshTokenRepository;
@@ -38,20 +37,19 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
-        Account account = accountRepository.findByEmailWithRoles(loginRequestDTO.getEmail())
+        Account account = accountRepository.findByEmail(loginRequestDTO.getEmail())
                 .orElseThrow(() -> new AppException(ErrorCode.INVALID_CREDENTIALS));
-        if(!account.getIsActive()){
-            throw new AppException(ErrorCode.ACCOUNT_LOCKED);
-        }
         if(!passwordEncoder.matches(loginRequestDTO.getPassword(), account.getPassword())){
             throw new AppException(ErrorCode.INVALID_CREDENTIALS);
         }
-        List<String> rolesName = account.getRoles().stream()
-                .map(Role::getName)
-                .collect(Collectors.toList());
+        if(!account.isActive()){
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED);
+        }
+        Set<String> rolesName = account.getRoles().stream()
+                .map(role -> role.getName().name())
+                .collect(Collectors.toSet());
         String accessToken = jwtService.generateToken(account.getId(), rolesName);
         String refreshToken = generateRefreshToken(account);
-
         return LoginResponseDTO.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
@@ -70,7 +68,7 @@ public class AuthServiceImpl implements AuthService {
             rf.setExpiredTime(newExpiry);
             rf.setUpdatedAt(LocalDateTime.now());
             rf.setRevokedAt(null);
-            rf.setIsRevoked(false);
+            rf.setRevoked(false);
         } else {
             RefreshToken newRefreshToken = RefreshToken.builder()
                     .refreshToken(newToken)
@@ -81,36 +79,5 @@ public class AuthServiceImpl implements AuthService {
             refreshTokenRepository.save(newRefreshToken);
         }
         return newToken;
-    }
-
-    @Override
-    @Transactional
-    public String register(LoginRequestDTO loginRequestDTO) {
-        // 1. Kiểm tra email đã tồn tại chưa
-        if (accountRepository.findByEmail(loginRequestDTO.getEmail()).isPresent()) {
-            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Email");
-        }
-
-        // 2. Lấy role USER thay vì ADMIN (user thường chỉ nên có role USER)
-        Role userRole = roleRepository.findByName("ADMIN")
-                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Role USER not found"));
-
-        // 3. Tạo account mới
-        Account newAccount = Account.builder()
-                .email(loginRequestDTO.getEmail())
-                .password(passwordEncoder.encode(loginRequestDTO.getPassword()))
-                .isActive(true)
-                .roles(Set.of(userRole))
-                .build();
-
-        // 4. Lưu account
-        try {
-            accountRepository.save(newAccount);
-            log.info("Account registered successfully for email: {}", loginRequestDTO.getEmail());
-            return "Registration successful";
-        } catch (Exception e) {
-            log.error("Failed to register account for email: {}", loginRequestDTO.getEmail(), e);
-            throw new AppException(ErrorCode.NOT_IMPLEMENTED);
-        }
     }
 }

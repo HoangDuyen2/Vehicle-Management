@@ -25,17 +25,8 @@ public class AuthController {
 
     @PostMapping("/login")
     @Operation(summary = "Login", description = "API allows user to login using email and password")
-    public ApiResponse<LoginResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO){
+    public ApiResponse<LoginResponseDTO> login(@RequestBody LoginRequestDTO loginRequestDTO){
         LoginResponseDTO loginResponseDTO = authService.login(loginRequestDTO);
-        log.info("Login successful for email: {}", loginRequestDTO.getEmail());
         return new ApiResponse<>(MessageConstant.LOGIN_SUCCESS, loginResponseDTO);
-    }
-
-    @PostMapping("/register")
-    @Operation(summary = "Register", description = "API allows user to register new account")
-    public ApiResponse<String> register(@Valid @RequestBody LoginRequestDTO loginRequestDTO) {
-        String result = authService.register(loginRequestDTO);
-        log.info("Registration successful for email: {}", loginRequestDTO.getEmail());
-        return new ApiResponse<>("Dang ki thanh cong", result);
     }
 }

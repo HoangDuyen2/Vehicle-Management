@@ -1,17 +1,15 @@
 package tipone.buone.api.vehiclemanagement.models.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 
 import java.time.LocalDateTime;
 
 @Entity(name = "refresh_tokens")
 @Builder
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class RefreshToken extends BaseEntity {

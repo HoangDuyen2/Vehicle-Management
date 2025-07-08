@@ -10,9 +10,9 @@ import java.util.Map;
 
 public class Constant {
     public static final Map<Class<?>, String> PREFIX_ENTITIES = Map.of(
-            Account.class, "ACC_",
-            RefreshToken.class, "RTK_",
-            Role.class, "ROL_"
+            Account.class, "ACC",
+            RefreshToken.class, "RTK",
+            Role.class, "ROL"
     );
     public static final String DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
     public static final String TIMEZONE_VIETNAM = "Asia/Ho_Chi_Minh";

@@ -24,7 +24,7 @@ public class JwtServiceImpl implements JwtService {
     }
 
     @Override
-    public String generateToken(String id, List<String> roles) {
+    public String generateToken(String id, Set<String> roles) {
         return Jwts.builder()
                 .subject(id)
                 .claim("roles", roles)
@@ -69,7 +69,7 @@ public class JwtServiceImpl implements JwtService {
     }
 
     @Override
-    public List<String> extractRoles(String token) {
-        return extractClaims(token).get("roles", List.class);
+    public Set<String> extractRoles(String token) {
+        return new HashSet<>(extractClaims(token).get("roles", List.class));
     }
 }

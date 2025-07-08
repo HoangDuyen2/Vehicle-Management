@@ -15,6 +15,7 @@ import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
@@ -35,7 +36,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = jwtService.getToken(request);
         if (token != null && jwtService.validateToken(token)) {
             String userId = jwtService.extractId(token);
-            List<String> roles = jwtService.extractRoles(token);
+            Set<String> roles = jwtService.extractRoles(token);
+
             List<SimpleGrantedAuthority> authorities = roles.stream()
                     .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                     .collect(Collectors.toList());

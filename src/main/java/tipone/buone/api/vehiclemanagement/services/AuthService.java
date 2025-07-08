@@ -7,5 +7,4 @@ import tipone.buone.api.vehiclemanagement.models.entities.Account;
 public interface AuthService {
     LoginResponseDTO login(LoginRequestDTO loginRequestDTO);
     String generateRefreshToken(Account account);
-    String register(LoginRequestDTO loginRequestDTO);
 }

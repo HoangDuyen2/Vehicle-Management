@@ -27,7 +27,7 @@ class JwtServiceImplTest {
     private String validToken;
     private String invalidToken;
     private final String testUserId = "user";
-    private final List<String> testRoles = Arrays.asList("ADMIN","USER");
+    private final Set<String> testRoles = Set.of("ADMIN", "USER");
 
     @BeforeEach
     void setUp() {
@@ -105,7 +105,7 @@ class JwtServiceImplTest {
 
     @Test
     void extractRoles_WithValidToken_ShouldReturnCorrectRole() {
-        List<String> extractedRoles = jwtService.extractRoles(validToken);
+        Set<String> extractedRoles = jwtService.extractRoles(validToken);
 
         assertEquals(testRoles, extractedRoles, "The extracted role must match the original role");
     }
@@ -116,7 +116,7 @@ class JwtServiceImplTest {
 
         assertNotNull(claims, "Claims must not be null");
         assertEquals(testUserId, claims.getSubject(), "Subject must be user ID");
-        assertEquals(testRoles, claims.get("roles", List.class), "Role claim must be correct");
+        assertEquals(testRoles,new HashSet<>(claims.get("roles", List.class)) , "Role claim must be correct");
         assertNotNull(claims.getIssuedAt(), "IssuedAt must not be null");
         assertNotNull(claims.getExpiration(), "Expiration must not be null");
     }

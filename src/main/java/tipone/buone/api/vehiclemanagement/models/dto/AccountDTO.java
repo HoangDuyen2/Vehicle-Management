@@ -5,7 +5,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
 import java.util.Set;
 
 @Data
@@ -15,5 +14,5 @@ import java.util.Set;
 public class AccountDTO {
     private String id;
     private String email;
-    private List<String> roles;
+    private Set<String> roles;
 }
