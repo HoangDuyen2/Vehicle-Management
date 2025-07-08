@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 public class Util {
     private static final String ALPHANUMERIC = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    private static final String NUMBERS = "0123456789";
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     public static String getPrefix(Class<?> className){
@@ -21,6 +22,13 @@ public class Util {
     public static String randomAlphaNumber(int length){
         return SECURE_RANDOM.ints(length,0,ALPHANUMERIC.length())
                 .mapToObj(ALPHANUMERIC::charAt)
+                .map(Object::toString)
+                .collect(Collectors.joining());
+    }
+
+    public static String randomNumber(int length){
+        return SECURE_RANDOM.ints(length,0,NUMBERS.length())
+                .mapToObj(NUMBERS::charAt)
                 .map(Object::toString)
                 .collect(Collectors.joining());
     }

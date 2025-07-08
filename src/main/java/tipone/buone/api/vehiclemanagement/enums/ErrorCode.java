@@ -15,6 +15,7 @@ public enum ErrorCode {
 
     // === 2. Validation Errors ===
     VALIDATION_ERROR("Invalid input data", HttpStatus.BAD_REQUEST),
+    INVALID_OTP("OTP is invalid", HttpStatus.BAD_REQUEST),
 
     // === 3. Business Logic Errors ===
     OPERATION_NOT_ALLOWED("Operation is not allowed", HttpStatus.NOT_ACCEPTABLE ),
@@ -22,6 +23,7 @@ public enum ErrorCode {
     ACCOUNT_HAS_ORDERS("Account has orders and cannot be deleted", HttpStatus.CONFLICT),
     CATEGORY_HAS_PRODUCTS("Please delete related products before deleting the category", HttpStatus.CONFLICT),
     BRAND_HAS_PRODUCTS("Please delete related products before deleting the brand", HttpStatus.CONFLICT),
+    OTP_LIMIT_EXCEEDED("Exceeded the daily Resend OTP limit", HttpStatus.TOO_MANY_REQUESTS),
 
     // === 4. Resource / Data Not Found or Conflicts ===
     RESOURCE_NOT_FOUND("%s not found", HttpStatus.NOT_FOUND),

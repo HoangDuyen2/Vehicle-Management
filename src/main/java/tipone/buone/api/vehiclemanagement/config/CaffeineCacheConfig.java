@@ -1,25 +1,37 @@
 package tipone.buone.api.vehiclemanagement.config;
 
+import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.springframework.cache.CacheManager;
-import org.springframework.cache.caffeine.CaffeineCacheManager;
+import org.springframework.cache.caffeine.CaffeineCache;
+import org.springframework.cache.support.SimpleCacheManager;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
+import java.util.List;
+
+import static tipone.buone.api.vehiclemanagement.common.constants.Constant.CACHE_DURATIONS;
 
 @Configuration
 public class CaffeineCacheConfig {
+    @Bean
     public CacheManager cacheManager(){
-        CaffeineCacheManager cacheManager = new CaffeineCacheManager("");
-        cacheManager.setCaffeine(caffeineCacheBuilder());
-        return cacheManager;
+        SimpleCacheManager simpleCacheManager = new SimpleCacheManager();
+        List<CaffeineCache> caffeineCacheList = CACHE_DURATIONS.entrySet().stream().
+                                                    map(entry -> new CaffeineCache(
+                                                            entry.getKey(), caffeineCacheBuilder(entry.getValue())
+                                                    )).toList();
+        simpleCacheManager.setCaches(caffeineCacheList);
+        return simpleCacheManager;
     }
 
-    Caffeine<Object, Object> caffeineCacheBuilder(){
+    private Cache<Object, Object> caffeineCacheBuilder(Duration duration){
         return Caffeine.newBuilder()
                 .initialCapacity(100)
                 .maximumSize(500)
-                .expireAfterAccess(10, TimeUnit.MINUTES)
-                .recordStats();
+                .expireAfterAccess(duration)
+                .recordStats()
+                .build();
     }
 }
