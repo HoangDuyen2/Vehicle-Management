@@ -1,8 +1,7 @@
-package tipone.buone.api.vehiclemanagement.models.dto;
+package tipone.buone.api.vehiclemanagement.models.dto.auth;
 
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
-import tipone.buone.api.vehiclemanagement.validators.annotations.EmailConstraint;
 import tipone.buone.api.vehiclemanagement.validators.annotations.PasswordConstraint;
 
 @Data

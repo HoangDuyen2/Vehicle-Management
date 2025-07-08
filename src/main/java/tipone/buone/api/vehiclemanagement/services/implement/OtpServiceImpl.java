@@ -1,57 +1,63 @@
 package tipone.buone.api.vehiclemanagement.services.implement;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import tipone.buone.api.vehiclemanagement.common.utils.CacheUtil;
 import tipone.buone.api.vehiclemanagement.common.utils.Util;
+import tipone.buone.api.vehiclemanagement.enums.CacheDuration;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
+import tipone.buone.api.vehiclemanagement.services.CacheService;
 import tipone.buone.api.vehiclemanagement.services.OtpService;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class OtpServiceImpl implements OtpService {
-    private static final String CACHE_OTP = "cacheOtp";
-    private static final String CACHE_REQUEST_OTP = "cachedResendOtpRequestsPerDay";
-    private static final int MAX_PER_DAY = 6;
-    private final CacheUtil cacheUtil;
+    private static final int MAX_DAILY_SEND_REQUESTS = 6;
+    private final CacheService cacheService;
 
     @Override
     public String generateOtp(String email) {
-        String otp;
         try {
-            otp = Util.randomNumber(6);
-            cacheUtil.putDataInCache(CACHE_OTP, email, otp);
+            String otp = Util.randomNumbers(6);
+            cacheService.put(CacheDuration.CACHE_OTP.getCacheName(), email, otp);
+            return otp;
         }
         catch (Exception e){
             throw new AppException(ErrorCode.OTP_SEND_FAILED);
         }
-        return otp;
     }
 
     @Override
-    public boolean checkDailyOTPRequestCount(String email) {
-        Integer requestCount = cacheUtil.getDataFromCache(CACHE_REQUEST_OTP, email, Integer.class);
+    public boolean isOtpLimitExceeded(String email) {
+        Integer requestCount = cacheService.fetch(CacheDuration.CACHE_RESEND_OTP_REQUEST.getCacheName(), email, Integer.class);
         if (requestCount == null)
             return true;
-        return requestCount <= MAX_PER_DAY;
+        return requestCount <= MAX_DAILY_SEND_REQUESTS;
     }
 
     @Override
     public void increaseRequestCount(String email) {
-        Integer data = cacheUtil.getDataFromCache(CACHE_REQUEST_OTP, email, Integer.class);
+        Integer data = cacheService.fetch(CacheDuration.CACHE_RESEND_OTP_REQUEST.getCacheName(), email, Integer.class);
         int requestCount = (data == null) ? 0 : data;
-        cacheUtil.putDataInCache(CACHE_REQUEST_OTP, email, requestCount+1);
+        cacheService.put(CacheDuration.CACHE_RESEND_OTP_REQUEST.getCacheName(), email, requestCount+1);
     }
 
     @Override
-    public void deleteOtpInCache(String email, String cacheName) {
-        cacheUtil.deleteDataInCache(cacheName, email);
+    public boolean deleteOtp(String email, String cacheName) {
+        try {
+            cacheService.delete(cacheName, email);
+            return true;
+        }catch (Exception e){
+            log.error("Failed to delete key '{}' from cache '{}'. Reason: {}", email, cacheName, e.getMessage(), e);
+            return false;
+        }
     }
 
     @Override
     public String getOtp(String email) {
-        return cacheUtil.getDataFromCache(CACHE_OTP, email, String.class);
+        return cacheService.fetch(CacheDuration.CACHE_OTP.getCacheName(), email, String.class);
     }
 
     @Override

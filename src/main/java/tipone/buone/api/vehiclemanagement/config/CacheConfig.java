@@ -7,26 +7,26 @@ import org.springframework.cache.caffeine.CaffeineCache;
 import org.springframework.cache.support.SimpleCacheManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tipone.buone.api.vehiclemanagement.enums.CacheDuration;
 
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.List;
 
-import static tipone.buone.api.vehiclemanagement.common.constants.Constant.CACHE_DURATIONS;
-
 @Configuration
-public class CaffeineCacheConfig {
+public class CacheConfig {
     @Bean
     public CacheManager cacheManager(){
         SimpleCacheManager simpleCacheManager = new SimpleCacheManager();
-        List<CaffeineCache> caffeineCacheList = CACHE_DURATIONS.entrySet().stream().
+        List<CaffeineCache> caffeineCacheList = Arrays.stream(CacheDuration.values()).
                                                     map(entry -> new CaffeineCache(
-                                                            entry.getKey(), caffeineCacheBuilder(entry.getValue())
+                                                            entry.getCacheName(), cacheBuilder(entry.getDuration())
                                                     )).toList();
         simpleCacheManager.setCaches(caffeineCacheList);
         return simpleCacheManager;
     }
 
-    private Cache<Object, Object> caffeineCacheBuilder(Duration duration){
+    private Cache<Object, Object> cacheBuilder(Duration duration){
         return Caffeine.newBuilder()
                 .initialCapacity(100)
                 .maximumSize(500)

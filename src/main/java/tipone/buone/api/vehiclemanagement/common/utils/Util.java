@@ -26,7 +26,19 @@ public class Util {
                 .collect(Collectors.joining());
     }
 
-    public static String randomNumber(int length){
+    /**
+     * Generates a random numeric string of the specified length using a cryptographically secure random generator.
+     * <p>
+     * This method draws {@code length} random integers in the range [0, NUMBERS.length()), maps each integer
+     * to the corresponding character in the {@code NUMBERS} string (e.g., '0'–'9'), and concatenates them
+     * into a single {@code String}.
+     * </p>
+     *
+     * @param length the desired length of the random numeric string; must be non-negative
+     * @return a {@code String} of length {@code length} consisting of randomly selected digits
+     * @throws IllegalArgumentException if {@code length} is negative
+     */
+    public static String randomNumbers(int length){
         return SECURE_RANDOM.ints(length,0,NUMBERS.length())
                 .mapToObj(NUMBERS::charAt)
                 .map(Object::toString)

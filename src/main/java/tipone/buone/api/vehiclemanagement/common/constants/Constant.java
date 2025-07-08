@@ -1,6 +1,5 @@
 package tipone.buone.api.vehiclemanagement.common.constants;
 
-import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -15,9 +14,5 @@ public class Constant {
             "/auth/register",
             "/swagger-ui.html",
             "/v3/api-docs"
-    );
-    public static final Map<String, Duration> CACHE_DURATIONS = Map.of(
-            "cacheOtp", Duration.ofMinutes(3),
-            "cachedResendOtpRequestsPerDay", Duration.ofHours(24)
     );
 }
