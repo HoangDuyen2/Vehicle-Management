@@ -23,6 +23,8 @@ public class EmailServiceImpl implements EmailService {
     private final SpringTemplateEngine springTemplateEngine;
     @Value("${USERNAME_GOOGLE}")
     private String fromEmail;
+    public static final String TITLE_SUBJECT_EMAIL = "Verification code notification";
+
     @Override
     public boolean sendOtpByEmail(String email) {
         String otp = otpService.generateOtp(email);
@@ -34,7 +36,7 @@ public class EmailServiceImpl implements EmailService {
             MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(message, true,"UTF-8");
             mimeMessageHelper.setFrom(fromEmail);
             mimeMessageHelper.setTo(email);
-            mimeMessageHelper.setSubject(MessageConstant.TITLE_SUBJECT_EMAIL);
+            mimeMessageHelper.setSubject(TITLE_SUBJECT_EMAIL);
 
             String htmlContent = springTemplateEngine.process("EmailTemplate", context);
             mimeMessageHelper.setText(htmlContent, true);
