@@ -73,7 +73,7 @@ class JwtAuthenticationFilterTest {
             new UsernamePasswordAuthenticationToken(
                 testUserId,
                 null,
-                    authorities
+                authorities
             );
 
         // Verify that setAuthentication is called with correct authentication object

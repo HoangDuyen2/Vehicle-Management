@@ -3,7 +3,6 @@ package tipone.buone.api.vehiclemanagement.services.implement;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import tipone.buone.api.vehiclemanagement.enums.CacheDuration;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
@@ -62,7 +61,6 @@ public class  AccountServiceImpl implements AccountService {
     }
 
     @Override
-    @Transactional
     public AuthenticationDTO login(LoginDTO loginRequestDTO) {
         Account account = accountRepository.findByEmail(loginRequestDTO.getEmail())
                 .orElseThrow(() -> new AppException(ErrorCode.INVALID_CREDENTIALS));
@@ -72,10 +70,10 @@ public class  AccountServiceImpl implements AccountService {
         if(!account.isActive()){
             throw new AppException(ErrorCode.ACCOUNT_LOCKED);
         }
-        Set<String> rolesName = account.getRoles().stream()
+        Set<String> roleNames = account.getRoles().stream()
                 .map(role -> role.getName().name())
                 .collect(Collectors.toSet());
-        String accessToken = jwtService.generateToken(account.getId(), rolesName);
+        String accessToken = jwtService.generateToken(account.getId(), roleNames);
         String refreshToken = refreshTokenService.generateRefreshToken(account);
         return AuthenticationDTO.builder()
                 .accessToken(accessToken)

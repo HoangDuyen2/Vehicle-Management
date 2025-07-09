@@ -14,13 +14,13 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class RefreshTokenServiceImpl implements RefreshTokenService {
-
     private final RefreshTokenRepository refreshTokenRepository;
+    private static final int REFRESH_TOKEN_EXPIRY_DAYS = 7;
 
     @Override
     public String generateRefreshToken(Account account) {
         String newToken = UUID.randomUUID().toString();
-        LocalDateTime newExpiry = LocalDateTime.now().plusDays(7);
+        LocalDateTime newExpiry = LocalDateTime.now().plusDays(REFRESH_TOKEN_EXPIRY_DAYS);
         Optional<RefreshToken> oldRefreshToken = refreshTokenRepository.findByAccount(account);
         if(oldRefreshToken.isPresent()){
             RefreshToken rf = oldRefreshToken.get();
