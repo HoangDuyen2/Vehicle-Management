@@ -38,4 +38,4 @@ catch {
 }
 
 # Run Spring Boot application
-mvn spring-boot:run
+.\mvnw.cmd spring-boot:run
