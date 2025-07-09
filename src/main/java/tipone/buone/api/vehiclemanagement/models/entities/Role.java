@@ -1,10 +1,7 @@
 package tipone.buone.api.vehiclemanagement.models.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 import tipone.buone.api.vehiclemanagement.enums.RoleType;
 
@@ -12,7 +9,8 @@ import java.util.Set;
 
 @Entity(name = "roles")
 @Builder
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Role extends BaseEntity {

@@ -1,15 +1,13 @@
 package tipone.buone.api.vehiclemanagement.models.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 import java.util.Set;
 
 @Entity(name = "accounts")
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,7 +15,7 @@ public class Account extends BaseEntity {
     @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(50)")
     private String email;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(50)")
+    @Column(nullable = false, columnDefinition = "VARCHAR(60)")
     private String password;
 
     @Column(name = "is_active")
