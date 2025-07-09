@@ -17,7 +17,7 @@ public class Account extends BaseEntity {
     @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(50)")
     private String email;
 
-    @Column(nullable = false, columnDefinition = "VARCHAR(50)")
+    @Column(nullable = false, columnDefinition = "VARCHAR(60)")
     private String password;
 
     @Column(name = "is_active")

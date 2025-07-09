@@ -1,5 +1,6 @@
 package tipone.buone.api.vehiclemanagement.controllers;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -7,6 +8,7 @@ import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.ForgotPasswordDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.OtpVerificationDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.auth.RegisterDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.UpdatePasswordDTO;
 import tipone.buone.api.vehiclemanagement.services.AccountService;
 
@@ -43,6 +45,26 @@ public class AuthController {
         apiResponse.setCode(HttpStatus.OK.value());
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
         apiResponse.setMessage(MessageConstant.RESET_PASSWORD_SUCCESS);
+        return apiResponse;
+    }
+
+    @PostMapping("/register")
+    public ApiResponse register(@Valid @RequestBody RegisterDTO registerDTO){
+        accountService.register(registerDTO);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.REGISTER_SUCCESS);
+        return apiResponse;
+    }
+
+    @PostMapping("/verify-registration")
+    public ApiResponse verifyRegistration(@RequestBody OtpVerificationDTO otpVerificationDTO){
+        accountService.verifyRegistrationOtp(otpVerificationDTO);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.CREATED.value());
+        apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.VERIFY_REGISTRATION);
         return apiResponse;
     }
 }

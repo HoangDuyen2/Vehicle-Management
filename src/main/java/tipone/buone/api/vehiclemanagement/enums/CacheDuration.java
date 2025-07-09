@@ -7,7 +7,8 @@ import java.time.Duration;
 @Getter
 public enum CacheDuration {
     CACHE_OTP("cacheOtp", Duration.ofMinutes(5)),
-    CACHE_RESEND_OTP_REQUEST("cachedResendOtpRequestsPerDay", Duration.ofHours(24));
+    CACHE_RESEND_OTP_REQUEST("cachedResendOtpRequestsPerDay", Duration.ofHours(24)),
+    CACHE_REGISTRATION("cacheRegistration", Duration.ofMinutes(30));
 
     private final String cacheName;
     private final Duration duration;
