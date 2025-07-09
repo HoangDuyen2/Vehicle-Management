@@ -46,7 +46,9 @@ class JwtAuthenticationFilterTest {
 
     private final String validToken = "valid.jwt.token";
     private final String testUserId = "user";
-    private final Set<String> testRoles = Set.of(RoleType.ADMIN.name(), RoleType.USER.name());
+    private final Set<String> testRoles = Arrays.stream(RoleType.values())
+            .map(Enum::name)
+            .collect(Collectors.toSet());
 
     @BeforeEach
     void setUp() {

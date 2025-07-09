@@ -3,6 +3,7 @@ package tipone.buone.api.vehiclemanagement.services.implement;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -11,10 +12,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import tipone.buone.api.vehiclemanagement.enums.RoleType;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+@Slf4j
 @ExtendWith(MockitoExtension.class)
 class JwtServiceImplTest {
 
@@ -28,7 +31,9 @@ class JwtServiceImplTest {
     private String validToken;
     private String invalidToken;
     private final String testUserId = "user";
-    private final Set<String> testRoles = Set.of(RoleType.ADMIN.name(), RoleType.USER.name());
+    private final Set<String> testRoles = Arrays.stream(RoleType.values())
+            .map(Enum::name)
+            .collect(Collectors.toSet());
 
     @BeforeEach
     void setUp() {
