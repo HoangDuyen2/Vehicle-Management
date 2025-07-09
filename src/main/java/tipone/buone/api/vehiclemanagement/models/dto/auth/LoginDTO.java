@@ -1,4 +1,4 @@
-package tipone.buone.api.vehiclemanagement.models.dto;
+package tipone.buone.api.vehiclemanagement.models.dto.auth;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class LoginRequestDTO {
+public class LoginDTO {
     private String email;
     private String password;
 }

@@ -14,6 +14,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import tipone.buone.api.vehiclemanagement.enums.RoleType;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
@@ -45,7 +46,7 @@ class JwtAuthenticationFilterTest {
 
     private final String validToken = "valid.jwt.token";
     private final String testUserId = "user";
-    private final Set<String> testRoles = Set.of("ADMIN", "USER");
+    private final Set<String> testRoles = Set.of(RoleType.ADMIN.name(), RoleType.USER.name());
 
     @BeforeEach
     void setUp() {

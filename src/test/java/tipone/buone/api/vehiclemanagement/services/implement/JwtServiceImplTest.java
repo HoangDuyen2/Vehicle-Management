@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tipone.buone.api.vehiclemanagement.enums.RoleType;
 
 import java.util.*;
 
@@ -27,7 +28,7 @@ class JwtServiceImplTest {
     private String validToken;
     private String invalidToken;
     private final String testUserId = "user";
-    private final Set<String> testRoles = Set.of("ADMIN", "USER");
+    private final Set<String> testRoles = Set.of(RoleType.ADMIN.name(), RoleType.USER.name());
 
     @BeforeEach
     void setUp() {

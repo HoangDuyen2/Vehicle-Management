@@ -1,8 +1,6 @@
 package tipone.buone.api.vehiclemanagement.services;
 
-import tipone.buone.api.vehiclemanagement.models.dto.auth.ForgotPasswordDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.OtpVerificationDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.UpdatePasswordDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.auth.*;
 import tipone.buone.api.vehiclemanagement.models.entities.Account;
 
 public interface AccountService {
@@ -10,4 +8,5 @@ public interface AccountService {
     void verifyOtp(OtpVerificationDTO otpVerificationDTO);
     void updatePassword(UpdatePasswordDTO updatePasswordDTO);
     Account findByEmail(String email);
+    AuthenticationDTO login(LoginDTO loginRequestDTO);
 }
