@@ -14,10 +14,12 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import tipone.buone.api.vehiclemanagement.enums.RoleType;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
-import java.util.Collections;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static org.mockito.Mockito.*;
 
@@ -44,7 +46,9 @@ class JwtAuthenticationFilterTest {
 
     private final String validToken = "valid.jwt.token";
     private final String testUserId = "user";
-    private final String testRole = "ADMIN";
+    private final Set<String> testRoles = Arrays.stream(RoleType.values())
+            .map(Enum::name)
+            .collect(Collectors.toSet());
 
     @BeforeEach
     void setUp() {
@@ -57,15 +61,19 @@ class JwtAuthenticationFilterTest {
         when(jwtService.getToken(request)).thenReturn(validToken);
         when(jwtService.validateToken(validToken)).thenReturn(true);
         when(jwtService.extractId(validToken)).thenReturn(testUserId);
-        when(jwtService.extractRole(validToken)).thenReturn(testRole);
+        when(jwtService.extractRoles(validToken)).thenReturn(testRoles);
 
         jwtAuthenticationFilter.doFilterInternal(request, response, filterChain);
+
+        List<SimpleGrantedAuthority> authorities = testRoles.stream()
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                .collect(Collectors.toList());
 
         UsernamePasswordAuthenticationToken expectedAuth =
             new UsernamePasswordAuthenticationToken(
                 testUserId,
                 null,
-                Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + testRole))
+                authorities
             );
 
         // Verify that setAuthentication is called with correct authentication object
@@ -86,7 +94,7 @@ class JwtAuthenticationFilterTest {
         
         verify(jwtService, never()).validateToken(any());
         verify(jwtService, never()).extractId(any());
-        verify(jwtService, never()).extractRole(any());
+        verify(jwtService, never()).extractRoles(any());
     }
 
     @Test
@@ -102,7 +110,7 @@ class JwtAuthenticationFilterTest {
         verify(filterChain).doFilter(request, response);
         
         verify(jwtService, never()).extractId(any());
-        verify(jwtService, never()).extractRole(any());
+        verify(jwtService, never()).extractRoles(any());
     }
 
     @Test

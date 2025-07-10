@@ -7,22 +7,16 @@ import tipone.buone.api.vehiclemanagement.enums.CacheDuration;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.enums.RoleType;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.ForgotPasswordDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.OtpVerificationDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.RegisterDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.UpdatePasswordDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.auth.*;
 import tipone.buone.api.vehiclemanagement.models.entities.Account;
 import tipone.buone.api.vehiclemanagement.models.entities.Role;
-
-import java.util.Set;
 import tipone.buone.api.vehiclemanagement.models.mappers.AccountMapper;
 import tipone.buone.api.vehiclemanagement.repositories.AccountRepository;
 import tipone.buone.api.vehiclemanagement.repositories.RoleRepository;
-import tipone.buone.api.vehiclemanagement.services.AccountService;
-import tipone.buone.api.vehiclemanagement.services.CacheService;
-import tipone.buone.api.vehiclemanagement.services.EmailService;
-import tipone.buone.api.vehiclemanagement.services.OtpService;
-import tipone.buone.api.vehiclemanagement.services.PasswordService;
+import tipone.buone.api.vehiclemanagement.services.*;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -32,8 +26,10 @@ public class  AccountServiceImpl implements AccountService {
     private final OtpService otpService;
     private final PasswordService passwordService;
     private final AccountRepository accountRepository;
-    private final RoleRepository roleRepository;
+    private final JwtService jwtService;
+    private final RefreshTokenService refreshTokenService;
     private final AccountMapper accountMapper;
+    private final RoleRepository roleRepository;
     private final CacheService cacheService;
 
     @Override
@@ -41,7 +37,7 @@ public class  AccountServiceImpl implements AccountService {
         String email = forgotPasswordDTO.getEmail();
 //        Account account = findByEmail(forgotPasswordDTO.getEmail());
         if (!otpService.isOtpLimitExceeded(email)){
-            throw new AppException(ErrorCode.OTP_LIMIT_EXCEEDED);
+            throw new AppException(ErrorCode.OTP_LIMIT_EXCEEDED, "Resend");
         }
         otpService.increaseRequestCount(email);
         emailService.sendOtpByEmail(email);
@@ -70,9 +66,35 @@ public class  AccountServiceImpl implements AccountService {
     }
 
     @Override
+    public AuthenticationDTO login(LoginDTO loginRequestDTO) {
+        Account account = accountRepository.findByEmail(loginRequestDTO.getEmail())
+                .orElseThrow(() -> new AppException(ErrorCode.INVALID_CREDENTIALS));
+        if(!passwordService.matches(loginRequestDTO.getPassword(), account.getPassword())){
+            throw new AppException(ErrorCode.INVALID_CREDENTIALS);
+        }
+        if(!account.isActive()){
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED);
+        }
+        Set<String> roleNames = account.getRoles().stream()
+                .map(role -> role.getName().name())
+                .collect(Collectors.toSet());
+        String accessToken = jwtService.generateToken(account.getId(), roleNames);
+        String refreshToken = refreshTokenService.generateRefreshToken(account);
+        return AuthenticationDTO.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .account(accountMapper.toDTO(account))
+                .build();
+    }
+
+    @Override
     public void register(RegisterDTO registerDTO) {
+        String email = registerDTO.getEmail();
+        if (!otpService.isOtpLimitExceeded(email)){
+            throw new AppException(ErrorCode.OTP_LIMIT_EXCEEDED, "send");
+        }
         if (accountRepository.existsByEmail(registerDTO.getEmail())) {
-            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, (Object) "Email");
+            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Email");
         }
         String hashedPassword = passwordService.encryptPassword(registerDTO.getPassword());
         RegisterDTO cachedRegistration = new RegisterDTO();
@@ -81,10 +103,11 @@ public class  AccountServiceImpl implements AccountService {
         cacheService.put(CacheDuration.CACHE_REGISTRATION.getCacheName(), registerDTO.getEmail(), cachedRegistration);
         String otp = otpService.generateOtp(registerDTO.getEmail());
         emailService.sendOtpByEmail(registerDTO.getEmail());
+        otpService.increaseRequestCount(email);
     }
 
     @Override
-    public void verifyRegistrationOtp(OtpVerificationDTO otpVerificationDTO) {
+    public void verifyRegistrationByOtp(OtpVerificationDTO otpVerificationDTO) {
         RegisterDTO cachedRegistration = cacheService.fetch(
                 CacheDuration.CACHE_REGISTRATION.getCacheName(),
                 otpVerificationDTO.getEmail(),
@@ -92,12 +115,31 @@ public class  AccountServiceImpl implements AccountService {
         );
         String cachedOtp = otpService.getOtp(otpVerificationDTO.getEmail());
         if (cachedOtp == null || !otpService.verifyOtp(otpVerificationDTO.getOtp(), cachedOtp)) {
-            throw new AppException(ErrorCode.INVALID_OTP, "Register's OTP is invalid");
+            throw new AppException(ErrorCode.INVALID_OTP, "Register's");
         }
         Role userRole = roleRepository.findByName(RoleType.USER).orElse(null);
-        Account account = accountMapper.toAccountEntity(cachedRegistration, userRole);
+        Account account = accountMapper.mapRegisterDtoToEntity(cachedRegistration, userRole);
         accountRepository.save(account);
         cacheService.delete(CacheDuration.CACHE_REGISTRATION.getCacheName(), otpVerificationDTO.getEmail());
         otpService.deleteOtp(otpVerificationDTO.getEmail(), CacheDuration.CACHE_OTP.getCacheName());
+    }
+
+    @Override
+    public void resendOtpForRegister(ForgotPasswordDTO forgotPasswordDTO) {
+        String email = forgotPasswordDTO.getEmail();
+        RegisterDTO cachedRegistration = cacheService.fetch(
+                CacheDuration.CACHE_REGISTRATION.getCacheName(),
+                forgotPasswordDTO.getEmail(),
+                RegisterDTO.class
+        );
+        if(cachedRegistration == null) {
+            otpService.deleteOtp(forgotPasswordDTO.getEmail(), CacheDuration.CACHE_OTP.getCacheName());
+            throw new AppException(ErrorCode.REGISTRATION_EXPIRED);
+        }
+        if (!otpService.isOtpLimitExceeded(email)) {
+            throw new AppException(ErrorCode.OTP_LIMIT_EXCEEDED);
+        }
+        otpService.increaseRequestCount(email);
+        emailService.sendOtpByEmail(email);
     }
 }

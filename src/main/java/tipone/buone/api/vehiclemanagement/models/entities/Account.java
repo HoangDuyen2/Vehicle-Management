@@ -1,15 +1,13 @@
 package tipone.buone.api.vehiclemanagement.models.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 import java.util.Set;
 
 @Entity(name = "accounts")
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
