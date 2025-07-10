@@ -12,13 +12,13 @@ public class ApiResponse {
     private int code;
     private String status;
     private String message;
-    private Object object;
+    private Object data;
 
     public ApiResponse(String message, Object object) {
         this.code = HttpStatus.OK.value();
         this.status = HttpStatus.OK.name();
         this.message = message;
-        this.object = object;
+        this.data = object;
     }
 
     public ApiResponse(String message) {
