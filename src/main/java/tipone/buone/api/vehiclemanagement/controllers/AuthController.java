@@ -23,6 +23,8 @@ import tipone.buone.api.vehiclemanagement.services.AccountService;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
+@Slf4j
+@Tag(name = "Authentication", description = "APIs to handle authentication features")
 public class AuthController {
     private final AccountService accountService;
 
