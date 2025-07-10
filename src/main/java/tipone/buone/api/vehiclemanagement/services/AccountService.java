@@ -11,5 +11,4 @@ public interface AccountService {
     AuthenticationDTO login(LoginDTO loginRequestDTO);
     void register(RegisterDTO registerDTO);
     void verifyRegistrationByOtp(OtpVerificationDTO otpVerificationDTO);
-    void resendOtpForRegister(ForgotPasswordDTO forgotPasswordDTO);
 }

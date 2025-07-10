@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -76,22 +77,12 @@ public class AuthController {
     }
 
     @PostMapping("/verify-registration")
-    public ApiResponse verifyRegistrationByOtp(@RequestBody OtpVerificationDTO otpVerificationDTO){
+    public ResponseEntity<ApiResponse> verifyRegistrationByOtp(@RequestBody OtpVerificationDTO otpVerificationDTO){
         accountService.verifyRegistrationByOtp(otpVerificationDTO);
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.CREATED.value());
         apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
         apiResponse.setMessage(MessageConstant.VERIFY_REGISTRATION_SUCCESS);
-        return apiResponse;
-    }
-
-    @PostMapping("/resend-otp")
-    public ApiResponse resendOtpForRegister(@RequestBody ForgotPasswordDTO forgotPasswordDTO){
-        accountService.resendOtpForRegister(forgotPasswordDTO);
-        ApiResponse apiResponse = new ApiResponse();
-        apiResponse.setCode(HttpStatus.OK.value());
-        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
-        apiResponse.setMessage(MessageConstant.RESEND_OTP_SUCCESS);
-        return apiResponse;
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResponse);
     }
 }
