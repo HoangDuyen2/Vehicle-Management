@@ -23,7 +23,7 @@ public enum ErrorCode {
     ACCOUNT_HAS_ORDERS("Account has orders and cannot be deleted", HttpStatus.CONFLICT),
     CATEGORY_HAS_PRODUCTS("Please delete related products before deleting the category", HttpStatus.CONFLICT),
     BRAND_HAS_PRODUCTS("Please delete related products before deleting the brand", HttpStatus.CONFLICT),
-    OTP_LIMIT_EXCEEDED("Exceeded the daily %s OTP limit", HttpStatus.TOO_MANY_REQUESTS),
+    OTP_LIMIT_EXCEEDED("Exceeded %s OTP limit", HttpStatus.TOO_MANY_REQUESTS),
     REGISTRATION_EXPIRED("Registration session has expired. Please register again.", HttpStatus.GONE),
 
     // === 4. Resource / Data Not Found or Conflicts ===
