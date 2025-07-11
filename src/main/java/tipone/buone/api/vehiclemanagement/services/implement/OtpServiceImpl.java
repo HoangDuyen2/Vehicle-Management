@@ -30,18 +30,18 @@ public class OtpServiceImpl implements OtpService {
     }
 
     @Override
-    public boolean isOtpLimitExceeded(String email) {
-        Integer requestCount = cacheService.fetch(CacheDuration.CACHE_RESEND_OTP_REQUEST.getCacheName(), email, Integer.class);
+    public boolean isOtpLimitExceeded(String email, String cacheName) {
+        Integer requestCount = cacheService.fetch(cacheName, email, Integer.class);
         if (requestCount == null)
             return true;
         return requestCount <= MAX_DAILY_SEND_REQUESTS;
     }
 
     @Override
-    public void increaseRequestCount(String email) {
-        Integer data = cacheService.fetch(CacheDuration.CACHE_RESEND_OTP_REQUEST.getCacheName(), email, Integer.class);
+    public void increaseRequestCount(String email, String cacheName) {
+        Integer data = cacheService.fetch(cacheName, email, Integer.class);
         int requestCount = (data == null) ? 0 : data;
-        cacheService.put(CacheDuration.CACHE_RESEND_OTP_REQUEST.getCacheName(), email, requestCount+1);
+        cacheService.put(cacheName, email, requestCount+1);
     }
 
     @Override

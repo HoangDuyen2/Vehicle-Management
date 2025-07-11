@@ -9,4 +9,6 @@ public interface AccountService {
     void updatePassword(UpdatePasswordDTO updatePasswordDTO);
     Account findByEmail(String email);
     AuthenticationDTO login(LoginDTO loginRequestDTO);
+    void register(RegisterDTO registerDTO);
+    void verifyRegistrationByOtp(OtpVerificationDTO otpVerificationDTO);
 }
