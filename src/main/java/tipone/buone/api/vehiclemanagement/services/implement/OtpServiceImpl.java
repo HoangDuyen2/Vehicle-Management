@@ -14,7 +14,7 @@ import tipone.buone.api.vehiclemanagement.services.OtpService;
 @Service
 @RequiredArgsConstructor
 public class OtpServiceImpl implements OtpService {
-    private static final int MAX_DAILY_SEND_REQUESTS = 6;
+    private static final int MAX_DAILY_SEND_REQUESTS = 5;
     private final CacheService cacheService;
 
     @Override
