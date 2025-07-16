@@ -18,8 +18,8 @@ import java.util.Set;
 @RequiredArgsConstructor
 @Slf4j
 public class ApplicationInitialize implements CommandLineRunner {
-    private static final String email = "admin@tma.com.vn";
-    private static final String password = "123qweQWE";
+    private static final String ADMIN_EMAIL = "admin@tma.com.vn";
+    private static final String ADMIN_PASSWORD = "123qweQWE";
     private final AccountService accountService;
     private final RoleService roleService;
     private final PasswordService passwordService;
@@ -27,14 +27,14 @@ public class ApplicationInitialize implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         try {
-            if (accountService.existsByEmail(email))
+            if (accountService.existsByEmail(ADMIN_EMAIL))
                 return;
             if (accountService.existsByRole(RoleType.ADMIN))
                 return;
             Role role = roleService.getByType(RoleType.ADMIN).orElse(null);
             Account account = new Account();
-            account.setEmail(email);
-            account.setPassword(passwordService.encryptPassword(password));
+            account.setEmail(ADMIN_EMAIL);
+            account.setPassword(passwordService.encryptPassword(ADMIN_PASSWORD));
             account.setActive(true);
             account.setRoles(Set.of(Objects.requireNonNull(role)));
             accountService.save(account);

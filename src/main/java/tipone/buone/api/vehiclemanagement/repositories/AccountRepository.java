@@ -12,7 +12,5 @@ import java.util.Optional;
 public interface AccountRepository extends JpaRepository<Account, String> {
     Optional<Account> findByEmail(String email);
     boolean existsByEmail(String email);
-    @Query("SELECT CASE WHEN COUNT(a) > 0 THEN true ELSE false END " +
-            "FROM accounts a JOIN a.roles r WHERE r.name = :roleType")
-    boolean existsByRole(@Param("roleType") RoleType roleType);
+    boolean existsByRoles_Name(RoleType roleType);
 }

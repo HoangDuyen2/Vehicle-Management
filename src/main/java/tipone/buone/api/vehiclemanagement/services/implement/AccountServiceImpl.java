@@ -151,7 +151,7 @@ public class  AccountServiceImpl implements AccountService {
 
     @Override
     public boolean existsByRole(RoleType roleType) {
-        return accountRepository.existsByRole(roleType);
+        return accountRepository.existsByRoles_Name(roleType);
     }
 
     @Override
