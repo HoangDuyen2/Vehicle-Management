@@ -143,4 +143,19 @@ public class  AccountServiceImpl implements AccountService {
         cacheService.delete(CacheDuration.CACHE_RESEND_OTP_REQUEST_FOR_REGISTER.getCacheName(), otpVerificationDTO.getEmail());
         otpService.deleteOtp(otpVerificationDTO.getEmail(), CacheDuration.CACHE_OTP.getCacheName());
     }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return accountRepository.existsByEmail(email);
+    }
+
+    @Override
+    public boolean existsByRole(RoleType roleType) {
+        return accountRepository.existsByRoles_Name(roleType);
+    }
+
+    @Override
+    public void save(Account account) {
+        accountRepository.save(account);
+    }
 }
