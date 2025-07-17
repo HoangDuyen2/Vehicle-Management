@@ -12,6 +12,7 @@ public enum ErrorCode {
     INVALID_CREDENTIALS("Email or password is incorrect", HttpStatus.UNAUTHORIZED),
     ACCOUNT_LOCKED("Your account is locked", HttpStatus.UNAUTHORIZED),
     UNVERIFIED_ACCOUNT("Account is not verified", HttpStatus.UNAUTHORIZED),
+    INVALID_TOKEN("Refresh Token is invalid or expired", HttpStatus.UNAUTHORIZED),
 
     // === 2. Validation Errors ===
     VALIDATION_ERROR("Invalid input data", HttpStatus.BAD_REQUEST),

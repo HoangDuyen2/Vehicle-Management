@@ -7,10 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.ForgotPasswordDTO;
@@ -85,4 +82,10 @@ public class AuthController {
         apiResponse.setMessage(MessageConstant.VERIFY_REGISTRATION_SUCCESS);
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResponse);
     }
+
+    @PostMapping("/logout")
+    public ApiResponse logout(@RequestHeader("Refresh-Token") String refreshToken){
+        accountService.logout(refreshToken);
+        return new ApiResponse(MessageConstant.LOGOUT_SUCCESS);
+    };
 }
