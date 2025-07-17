@@ -7,18 +7,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.ForgotPasswordDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.OtpVerificationDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.RegisterDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.UpdatePasswordDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.LoginDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.auth.AuthenticationDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.auth.*;
 import tipone.buone.api.vehiclemanagement.services.AccountService;
 
 @RestController
@@ -84,5 +76,12 @@ public class AuthController {
         apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
         apiResponse.setMessage(MessageConstant.VERIFY_REGISTRATION_SUCCESS);
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResponse);
+    }
+
+    @PostMapping("/refresh-token")
+    @Operation(summary = "Refresh Token", description = "Generate new access token using refresh token")
+    public ApiResponse refreshToken(@RequestHeader("Refresh-Token") String refreshToken){
+        TokenDTO tokenDTO = accountService.refreshToken(refreshToken);
+        return new ApiResponse(MessageConstant.TOKEN_REFRESH_SUCCESS, tokenDTO);
     }
 }

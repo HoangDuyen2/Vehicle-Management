@@ -9,6 +9,7 @@ import tipone.buone.api.vehiclemanagement.enums.RoleType;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.*;
 import tipone.buone.api.vehiclemanagement.models.entities.Account;
+import tipone.buone.api.vehiclemanagement.models.entities.RefreshToken;
 import tipone.buone.api.vehiclemanagement.models.entities.Role;
 import tipone.buone.api.vehiclemanagement.models.mappers.AccountMapper;
 import tipone.buone.api.vehiclemanagement.repositories.AccountRepository;
@@ -157,5 +158,20 @@ public class  AccountServiceImpl implements AccountService {
     @Override
     public void save(Account account) {
         accountRepository.save(account);
+    }
+
+    @Override
+    public TokenDTO refreshToken(String refreshToken) {
+        RefreshToken token = refreshTokenService.validateRefreshToken(refreshToken);
+        Account account = token.getAccount();
+        Set<String> roleNames = account.getRoles().stream()
+                .map(role -> role.getName().name())
+                .collect(Collectors.toSet());
+        String newAccessToken = jwtService.generateToken(account.getId(), roleNames);
+        String newRefreshToken = refreshTokenService.generateRefreshToken(account);
+        return TokenDTO.builder()
+                .accessToken(newAccessToken)
+                .refreshToken(newRefreshToken)
+                .build();
     }
 }

@@ -15,4 +15,6 @@ public class MessageConstant {
     public static final String RESEND_OTP_SUCCESS = "Verification code has been sent to your email.";
     public static final String VERIFY_SUCCESS = "OTP verified successfully.";
     public static final String RESET_PASSWORD_SUCCESS = "Password has been reset successfully.";
+
+    public static final String TOKEN_REFRESH_SUCCESS = "Token refreshed successfully";
 }

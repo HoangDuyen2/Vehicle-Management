@@ -15,4 +15,5 @@ public interface AccountService {
     boolean existsByEmail(String email);
     boolean existsByRole(RoleType roleType);
     void save(Account account);
+    TokenDTO refreshToken(String refreshToken);
 }
