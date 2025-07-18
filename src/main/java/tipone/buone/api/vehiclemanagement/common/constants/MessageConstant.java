@@ -7,6 +7,10 @@ public class MessageConstant {
 
     public static final String INVALID_EMAIL = "Email cannot be empty and must be valid.";
     public static final String INVALID_PASSWORD = "Password must be 8–50 chars with uppercase, lowercase and number.";
+    public static final String REFRESH_TOKEN_NOT_FOUND = "Refresh token [{}] does not exist";
+    public static final String REFRESH_TOKEN_IS_REVOKED = "Refresh token [{}] is revoked";
+    public static final String REFRESH_TOKEN_IS_EXPIRED = "Refresh token [{}] is expired";
+
 
     public static final String LOGIN_SUCCESS = "Login successful";
     public static final String LOGOUT_SUCCESS = "Logout successful";
@@ -16,4 +20,5 @@ public class MessageConstant {
     public static final String RESEND_OTP_SUCCESS = "Verification code has been sent to your email.";
     public static final String VERIFY_SUCCESS = "OTP verified successfully.";
     public static final String RESET_PASSWORD_SUCCESS = "Password has been reset successfully.";
+    public static final String TOKEN_REFRESH_SUCCESS = "Token refreshed successfully";
 }
