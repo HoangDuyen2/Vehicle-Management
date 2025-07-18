@@ -9,9 +9,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
+import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.*;
 import tipone.buone.api.vehiclemanagement.services.AccountService;
+import tipone.buone.api.vehiclemanagement.services.AuthService;
 
 @RestController
 @RequestMapping("/auth")
@@ -20,6 +22,7 @@ import tipone.buone.api.vehiclemanagement.services.AccountService;
 @Tag(name = "Authentication", description = "APIs to handle authentication features")
 public class AuthController {
     private final AccountService accountService;
+    private final AuthService authService;
 
     @PostMapping("/forgot-password")
     public ApiResponse forgotPassword(@RequestBody ForgotPasswordDTO forgotPasswordDTO){
@@ -80,8 +83,8 @@ public class AuthController {
 
     @PostMapping("/refresh-token")
     @Operation(summary = "Refresh Token", description = "Generate new access token using refresh token")
-    public ApiResponse refreshToken(@RequestHeader("Refresh-Token") String refreshToken){
-        TokenDTO tokenDTO = accountService.refreshToken(refreshToken);
+    public ApiResponse refreshToken(@RequestHeader(Constant.REFRESH_TOKEN) String refreshToken){
+        TokenDTO tokenDTO = authService.refreshToken(refreshToken);
         return new ApiResponse(MessageConstant.TOKEN_REFRESH_SUCCESS, tokenDTO);
     }
 }

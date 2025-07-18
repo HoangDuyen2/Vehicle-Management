@@ -3,6 +3,7 @@ package tipone.buone.api.vehiclemanagement.services.implement;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.entities.Account;
@@ -50,7 +51,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     public RefreshToken findByRefreshToken(String refreshToken) {
         return refreshTokenRepository.findByRefreshToken(refreshToken)
                 .orElseThrow(() -> {
-                    log.error("Token not exist");
+                    log.error(MessageConstant.REFRESH_TOKEN_NOT_FOUND, refreshToken);
                     return new AppException(ErrorCode.INVALID_TOKEN);
                 });
     }
@@ -59,11 +60,11 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     public RefreshToken validateRefreshToken(String refreshToken) {
         RefreshToken token = findByRefreshToken(refreshToken);
         if (token.isRevoked()){
-            log.error("Token is revoked");
+            log.error(MessageConstant.REFRESH_TOKEN_IS_REVOKED, refreshToken);
             throw new AppException(ErrorCode.INVALID_TOKEN);
         }
         if (token.getExpiredTime().isBefore(LocalDateTime.now())){
-            log.error("Token is expired");
+            log.error(MessageConstant.REFRESH_TOKEN_IS_EXPIRED, refreshToken);
             throw new AppException(ErrorCode.INVALID_TOKEN);
         }
         return token;

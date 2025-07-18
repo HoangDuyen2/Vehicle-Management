@@ -22,4 +22,5 @@ public class Constant {
             "/swagger-ui.html",
             "/v3/api-docs"
     );
+    public static final String REFRESH_TOKEN = "Refresh-Token";
 }
