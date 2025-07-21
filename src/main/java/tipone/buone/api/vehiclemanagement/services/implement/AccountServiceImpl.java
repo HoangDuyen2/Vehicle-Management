@@ -9,11 +9,14 @@ import tipone.buone.api.vehiclemanagement.enums.RoleType;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.dto.auth.*;
 import tipone.buone.api.vehiclemanagement.models.entities.Account;
+import tipone.buone.api.vehiclemanagement.models.entities.RefreshToken;
 import tipone.buone.api.vehiclemanagement.models.entities.Role;
 import tipone.buone.api.vehiclemanagement.models.mappers.AccountMapper;
 import tipone.buone.api.vehiclemanagement.repositories.AccountRepository;
+import tipone.buone.api.vehiclemanagement.repositories.RefreshTokenRepository;
 import tipone.buone.api.vehiclemanagement.services.*;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -142,6 +145,14 @@ public class  AccountServiceImpl implements AccountService {
         cacheService.delete(CacheDuration.CACHE_REGISTRATION.getCacheName(), otpVerificationDTO.getEmail());
         cacheService.delete(CacheDuration.CACHE_RESEND_OTP_REQUEST_FOR_REGISTER.getCacheName(), otpVerificationDTO.getEmail());
         otpService.deleteOtp(otpVerificationDTO.getEmail(), CacheDuration.CACHE_OTP.getCacheName());
+    }
+
+    @Override
+    public void logout(String refreshToken){
+        RefreshToken rf = refreshTokenService.findByRefreshToken(refreshToken);
+        rf.setRevoked(true);
+        rf.setRevokedAt(LocalDateTime.now());
+        refreshTokenService.save(rf);
     }
 
     @Override
