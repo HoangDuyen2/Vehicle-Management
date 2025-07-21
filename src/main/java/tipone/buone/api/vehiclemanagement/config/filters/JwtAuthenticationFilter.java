@@ -14,6 +14,7 @@ import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -27,7 +28,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
         String path = request.getRequestURI();
-        return Constant.PUBLIC_ENDPOINTS.stream().anyMatch(path::startsWith);
+        return Arrays.stream(Constant.PUBLIC_ENDPOINTS).anyMatch(path::startsWith);
     }
 
     @Override

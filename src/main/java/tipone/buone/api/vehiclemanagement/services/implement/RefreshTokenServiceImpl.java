@@ -57,6 +57,11 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     }
 
     @Override
+    public RefreshToken save(RefreshToken refreshToken) {
+        return refreshTokenRepository.save(refreshToken);
+    }
+
+    @Override
     public RefreshToken validateRefreshToken(String refreshToken) {
         RefreshToken token = findByRefreshToken(refreshToken);
         if (token.isRevoked()){
