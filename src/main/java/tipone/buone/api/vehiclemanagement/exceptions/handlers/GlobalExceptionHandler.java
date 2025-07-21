@@ -23,17 +23,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ExceptionResponse> handleGenericException(Exception exception, HttpServletRequest request) {
-        log.error("Unhandled exception: ", exception);
+        log.error("Unhandled exception occurred at [{}]: {}", request.getRequestURI(), exception.getMessage(), exception);
         return buildResponseEntity(ErrorCode.UNCATEGORIZED_EXCEPTION, request.getRequestURI(), ErrorCode.UNCATEGORIZED_EXCEPTION.getMessage());
     }
 
     @ExceptionHandler(AppException.class)
     public ResponseEntity<ExceptionResponse> handleAppException(AppException exception, HttpServletRequest request) {
+        log.error("Caught AppException at [{}]: {}", request.getRequestURI(), exception.getFormattedMessage(), exception);
         return buildResponseEntity(exception.getErrorCode(), request.getRequestURI(), exception.getFormattedMessage());
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ExceptionResponse> handleAccessDenied(AccessDeniedException exception, HttpServletRequest request) {
+        log.warn("AccessDeniedException at [{}]: {}", request.getRequestURI(), exception.getMessage());
         return buildResponseEntity(ErrorCode.UNAUTHORIZED, request.getRequestURI(), ErrorCode.UNAUTHORIZED.getMessage());
     }
 
@@ -48,6 +50,7 @@ public class GlobalExceptionHandler {
                         FieldError::getDefaultMessage,
                         (msg1, msg2) -> msg1
                 ));
+        log.warn("Validation failed at [{}]: {}", request.getRequestURI(), messages);
         return buildResponseEntity(ErrorCode.VALIDATION_ERROR, request.getRequestURI(), messages);
     }
 

@@ -33,7 +33,6 @@ public class  AccountServiceImpl implements AccountService {
     private final AccountMapper accountMapper;
     private final RoleService roleService;
     private final CacheService cacheService;
-    private final RefreshTokenRepository refreshTokenRepository;
 
     @Override
     public void forgotPassword(ForgotPasswordDTO forgotPasswordDTO) {
@@ -153,7 +152,7 @@ public class  AccountServiceImpl implements AccountService {
         RefreshToken rf = refreshTokenService.findByRefreshToken(refreshToken);
         rf.setRevoked(true);
         rf.setRevokedAt(LocalDateTime.now());
-        refreshTokenRepository.save(rf);
+        refreshTokenService.save(rf);
     }
 
     @Override
