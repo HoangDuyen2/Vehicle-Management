@@ -13,6 +13,7 @@ public class MessageConstant {
 
 
     public static final String LOGIN_SUCCESS = "Login successful";
+    public static final String LOGOUT_SUCCESS = "Logout successful";
     public static final String REGISTER_SUCCESS = "Email verified successfully. Please check your email for the OTP.";
     public static final String VERIFY_REGISTRATION_SUCCESS = "Your account has been successfully registered.";
     public static final String USER_FOUND_SUCCESS = "User found successfully";
