@@ -51,16 +51,20 @@ public class  AccountServiceImpl implements AccountService {
         String cachedOtp = otpService.getOtp(otpVerificationDTO.getEmail());
         if (cachedOtp != null && otpService.verifyOtp(otpVerificationDTO.getOtp(), cachedOtp)){
             otpService.deleteOtp(otpVerificationDTO.getEmail(), CacheDuration.CACHE_OTP.getCacheName());
+            cacheService.put(CacheDuration.CACHE_VERIFIED_EMAILS.getCacheName(), otpVerificationDTO.getEmail(), true);
         }
         else throw new AppException(ErrorCode.INVALID_OTP, "");
     }
 
     @Override
     public void updatePassword(UpdatePasswordDTO updatePasswordDTO) {
+        if (!Boolean.TRUE.equals(cacheService.fetch(CacheDuration.CACHE_VERIFIED_EMAILS.getCacheName(), updatePasswordDTO.getEmail(), Boolean.class)))
+            throw new AppException(ErrorCode.OTP_NOT_VERIFIED);
         Account account = findByEmail(updatePasswordDTO.getEmail());
         String password = passwordService.encryptPassword(updatePasswordDTO.getNewPassword());
         account.setPassword(password);
         accountRepository.save(account);
+        cacheService.delete(CacheDuration.CACHE_VERIFIED_EMAILS.getCacheName(), updatePasswordDTO.getEmail());
     }
 
     @Override
