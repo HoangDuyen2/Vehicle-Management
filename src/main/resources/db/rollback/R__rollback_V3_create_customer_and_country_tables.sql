@@ -1,19 +1,2 @@
 DROP TABLE IF EXISTS countries;
 DROP TABLE IF EXISTS customers;
-
-DELETE FROM countries WHERE id IN (
-  'COU5Ddf93JF',
-  'COU8Axk21YT',
-  'COUb97Wq0MZ',
-  'COU3LnVd8EP',
-  'COUZvKs47QD',
-  'COUsYl8v52A',
-  'COUhEtLx13F',
-  'COUt9NcZ3MG',
-  'COUeB72XfDL',
-  'COUgPj8MwXK',
-  'COUa1LN4uVT',
-  'COUyRfZ0cWB',
-  'COUqTNZl6OE',
-  'COUxML93KJW'
-);
