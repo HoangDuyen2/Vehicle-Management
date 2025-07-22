@@ -1,13 +1,14 @@
 package tipone.buone.api.vehiclemanagement.models.dto.auth;
 
+import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
-import tipone.buone.api.vehiclemanagement.validators.annotations.PasswordConstraint;
+import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 
 @Data
 @RequiredArgsConstructor
 public class UpdatePasswordDTO {
-    @PasswordConstraint
+    @Pattern(regexp = MessageConstant.PASSWORD_REGEX, message = MessageConstant.INVALID_PASSWORD)
     private String newPassword;
     private String email;
 }
