@@ -13,7 +13,6 @@ import tipone.buone.api.vehiclemanagement.models.entities.RefreshToken;
 import tipone.buone.api.vehiclemanagement.models.entities.Role;
 import tipone.buone.api.vehiclemanagement.models.mappers.AccountMapper;
 import tipone.buone.api.vehiclemanagement.repositories.AccountRepository;
-import tipone.buone.api.vehiclemanagement.repositories.RefreshTokenRepository;
 import tipone.buone.api.vehiclemanagement.services.*;
 
 import java.time.LocalDateTime;
@@ -85,7 +84,7 @@ public class  AccountServiceImpl implements AccountService {
         Set<String> roleNames = account.getRoles().stream()
                 .map(role -> role.getName().name())
                 .collect(Collectors.toSet());
-        String accessToken = jwtService.generateToken(account.getId(), roleNames);
+        String accessToken = jwtService.generateToken(account.getId(), account.getEmail(), roleNames);
         String refreshToken = refreshTokenService.generateRefreshToken(account);
         return AuthenticationDTO.builder()
                 .accessToken(accessToken)
