@@ -20,7 +20,7 @@ public class Customer extends BaseEntity {
     @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(20)")
     private String phone;
 
-    @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(20)")
+    @Column(name = "tax_number", unique = true, nullable = false, columnDefinition = "VARCHAR(20)")
     private String taxNumber;
 
     @Column(nullable = false, columnDefinition = "TEXT")

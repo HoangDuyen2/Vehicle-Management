@@ -7,13 +7,13 @@ public class MessageConstant {
     public static final String PHONE_REGEX = "^\\d{4,20}$";
     public static final String TAX_NUMBER_REGEX = "^(?!.*([ \\-])\\1)(?!.*(\\- )[0-9])(?!.*( \\-)[0-9])[0-9\\- ]{12,20}$\n";
 
-
     public static final String INVALID_EMAIL = "Email cannot be empty and must be valid.";
     public static final String INVALID_PASSWORD = "Password must be 8–50 chars with uppercase, lowercase and number.";
+    public static final String INVALID_PHONE = "Phone number must contain only digits and be 4–20 characters long.";
+    public static final String INVALID_TAX_NUMBER = "Tax number must be 12–20 characters long and can contain digits, spaces, and dashes.";
     public static final String REFRESH_TOKEN_NOT_FOUND = "Refresh token [{}] does not exist";
     public static final String REFRESH_TOKEN_IS_REVOKED = "Refresh token [{}] is revoked";
     public static final String REFRESH_TOKEN_IS_EXPIRED = "Refresh token [{}] is expired";
-
 
     public static final String LOGIN_SUCCESS = "Login successful";
     public static final String LOGOUT_SUCCESS = "Logout successful";

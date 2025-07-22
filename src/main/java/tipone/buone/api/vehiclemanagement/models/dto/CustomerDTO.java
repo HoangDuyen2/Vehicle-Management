@@ -1,13 +1,12 @@
 package tipone.buone.api.vehiclemanagement.models.dto;
 
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import tipone.buone.api.vehiclemanagement.validators.annotations.EmailConstraint;
+import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.validators.annotations.NotBlankOrEmpty;
-import tipone.buone.api.vehiclemanagement.validators.annotations.PhoneConstraint;
-import tipone.buone.api.vehiclemanagement.validators.annotations.TaxNumberConstraint;
 
 @Data
 @Builder
@@ -19,17 +18,21 @@ public class CustomerDTO {
     @NotBlankOrEmpty
     private String fullName;
 
-    @EmailConstraint
+    @Pattern(regexp = MessageConstant.EMAIL_REGEX, message = MessageConstant.INVALID_EMAIL)
     private String email;
 
-    @PhoneConstraint
+    @Pattern(regexp = MessageConstant.PHONE_REGEX, message = MessageConstant.INVALID_PHONE)
     private String phone;
 
-    @TaxNumberConstraint
+    @Pattern(regexp = MessageConstant.TAX_NUMBER_REGEX, message = MessageConstant.INVALID_TAX_NUMBER)
     private String taxNumber;
 
     @NotBlankOrEmpty
     private String address;
 
-    private CountryDTO countryDTO;
+    @NotBlankOrEmpty
+    private String dial;
+
+    @NotBlankOrEmpty
+    private String code;
 }
