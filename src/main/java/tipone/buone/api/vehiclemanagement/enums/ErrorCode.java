@@ -13,6 +13,7 @@ public enum ErrorCode {
     ACCOUNT_LOCKED("Your account is locked", HttpStatus.UNAUTHORIZED),
     UNVERIFIED_ACCOUNT("Account is not verified", HttpStatus.UNAUTHORIZED),
     INVALID_TOKEN("Refresh Token is invalid or expired", HttpStatus.UNAUTHORIZED),
+    OTP_NOT_VERIFIED("OTP has not been verified", HttpStatus.UNAUTHORIZED),
 
     // === 2. Validation Errors ===
     VALIDATION_ERROR("Invalid input data", HttpStatus.BAD_REQUEST),
