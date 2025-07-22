@@ -25,7 +25,7 @@ public class AuthServiceImpl implements AuthService {
         Set<String> roleNames = account.getRoles().stream()
                 .map(role -> role.getName().name())
                 .collect(Collectors.toSet());
-        String newAccessToken = jwtService.generateToken(account.getId(), roleNames);
+        String newAccessToken = jwtService.generateToken(account.getId(), account.getEmail(), roleNames);
         String newRefreshToken = refreshTokenService.generateRefreshToken(account);
         return TokenDTO.builder()
                 .accessToken(newAccessToken)

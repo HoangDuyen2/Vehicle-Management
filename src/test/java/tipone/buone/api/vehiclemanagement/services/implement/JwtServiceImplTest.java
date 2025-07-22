@@ -11,11 +11,14 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tipone.buone.api.vehiclemanagement.enums.RoleType;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.when;
 
 @Slf4j
 @ExtendWith(MockitoExtension.class)
@@ -31,6 +34,7 @@ class JwtServiceImplTest {
     private String validToken;
     private String invalidToken;
     private final String testUserId = "user";
+    private final String testEmail = "test@gmail.com";
     private final Set<String> testRoles = Arrays.stream(RoleType.values())
             .map(Enum::name)
             .collect(Collectors.toSet());
@@ -40,13 +44,13 @@ class JwtServiceImplTest {
         jwtService = new JwtServiceImpl(SECRET_KEY);
 
         // Generate valid token to test
-        validToken = jwtService.generateToken(testUserId, testRoles);
+        validToken = jwtService.generateToken(testUserId, testEmail, testRoles);
         invalidToken = "invalid.jwt.token";
     }
 
     @Test
     void generateToken_ShouldReturnValidToken() {
-        String token = jwtService.generateToken(testUserId, testRoles);
+        String token = jwtService.generateToken(testUserId, testEmail, testRoles);
 
         assertNotNull(token, "Token must be not null");
         assertFalse(token.isEmpty(), "Token must be empty");
@@ -122,7 +126,7 @@ class JwtServiceImplTest {
 
         assertNotNull(claims, "Claims must not be null");
         assertEquals(testUserId, claims.getSubject(), "Subject must be user ID");
-        assertEquals(testRoles,new HashSet<>(claims.get("roles", List.class)) , "Role claim must be correct");
+        assertEquals(testRoles, new HashSet<>(claims.get("roles", List.class)), "Role claim must be correct");
         assertNotNull(claims.getIssuedAt(), "IssuedAt must not be null");
         assertNotNull(claims.getExpiration(), "Expiration must not be null");
     }
@@ -136,7 +140,7 @@ class JwtServiceImplTest {
 
     @Test
     void generatedToken_ShouldHaveCorrectExpiration() {
-        String token = jwtService.generateToken(testUserId, testRoles);
+        String token = jwtService.generateToken(testUserId, testEmail, testRoles);
 
         Claims claims = jwtService.extractClaims(token);
         long expiration = claims.getExpiration().getTime();

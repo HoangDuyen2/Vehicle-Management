@@ -12,21 +12,25 @@ import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Service
 @Slf4j
 public class JwtServiceImpl implements JwtService {
     private final SecretKey key;
 
-    public JwtServiceImpl(@Value("${JWT_SECRET}") String SECRET_KEY){
+    public JwtServiceImpl(@Value("${JWT_SECRET}") String SECRET_KEY) {
         this.key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
     }
 
     @Override
-    public String generateToken(String id, Set<String> roles) {
+    public String generateToken(String id, String email, Set<String> roles) {
         return Jwts.builder()
                 .subject(id)
+                .claim("email", email)
                 .claim("roles", roles)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 3600000))
@@ -37,7 +41,7 @@ public class JwtServiceImpl implements JwtService {
     @Override
     public String getToken(HttpServletRequest request) {
         String authHeader = request.getHeader("Authorization");
-        if(authHeader != null && authHeader.startsWith("Bearer ")){
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
             return authHeader.substring(7);
         }
         return null;
@@ -71,5 +75,10 @@ public class JwtServiceImpl implements JwtService {
     @Override
     public Set<String> extractRoles(String token) {
         return new HashSet<>(extractClaims(token).get("roles", List.class));
+    }
+
+    @Override
+    public String extractEmail(String token) {
+        return extractClaims(token).get("email", String.class);
     }
 }
