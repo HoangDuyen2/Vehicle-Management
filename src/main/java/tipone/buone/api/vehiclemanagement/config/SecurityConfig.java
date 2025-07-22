@@ -18,7 +18,6 @@ import tipone.buone.api.vehiclemanagement.exceptions.handlers.SecurityExceptionH
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
-
     @Bean
     public UserDetailsService userDetailsService() {
         return new InMemoryUserDetailsManager();
