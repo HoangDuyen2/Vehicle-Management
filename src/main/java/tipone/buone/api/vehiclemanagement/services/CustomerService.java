@@ -1,0 +1,9 @@
+package tipone.buone.api.vehiclemanagement.services;
+
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
+
+public interface CustomerService {
+    void add(CustomerDTO customerDTO);
+    boolean existsByTaxNumber(String taxNumber);
+    boolean existsByFullName(String fullName);
+}

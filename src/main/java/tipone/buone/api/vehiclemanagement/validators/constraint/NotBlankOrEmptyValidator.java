@@ -5,11 +5,21 @@
     import tipone.buone.api.vehiclemanagement.validators.annotations.NotBlankOrEmpty;
 
     public class NotBlankOrEmptyValidator implements ConstraintValidator<NotBlankOrEmpty, String> {
+        private String fieldName;
+
+        @Override
+        public void initialize(NotBlankOrEmpty notBlankOrEmpty){
+            this.fieldName = notBlankOrEmpty.fieldName();
+        }
+
         @Override
         public boolean isValid(String value, ConstraintValidatorContext context) {
-            if (value == null) {
-                return true;
+            if (value == null|| value.trim().isEmpty()) {
+                context.disableDefaultConstraintViolation();
+                context.buildConstraintViolationWithTemplate(fieldName + " must not be blank or empty")
+                        .addConstraintViolation();
+                return false;
             }
-            return !value.trim().isEmpty();
+            return true;
         }
     }
