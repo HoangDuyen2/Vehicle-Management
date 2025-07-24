@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.validators.annotations.NotBlankOrEmpty;
 
@@ -15,24 +16,24 @@ import tipone.buone.api.vehiclemanagement.validators.annotations.NotBlankOrEmpty
 public class CustomerDTO {
     private String id;
 
-    @NotBlankOrEmpty
+    @NotBlankOrEmpty(fieldName =  "Full name")
     private String fullName;
 
-    @Pattern(regexp = MessageConstant.EMAIL_REGEX, message = MessageConstant.INVALID_EMAIL)
+    @Pattern(regexp = Constant.EMAIL_REGEX, message = MessageConstant.INVALID_EMAIL)
     private String email;
 
-    @Pattern(regexp = MessageConstant.PHONE_REGEX, message = MessageConstant.INVALID_PHONE)
+    @Pattern(regexp = Constant.PHONE_REGEX, message = MessageConstant.INVALID_PHONE)
     private String phone;
 
-    @Pattern(regexp = MessageConstant.TAX_NUMBER_REGEX, message = MessageConstant.INVALID_TAX_NUMBER)
+    @Pattern(regexp = Constant.TAX_NUMBER_REGEX, message = MessageConstant.INVALID_TAX_NUMBER)
     private String taxNumber;
 
-    @NotBlankOrEmpty
+    @NotBlankOrEmpty(fieldName = "Address")
     private String address;
 
-    @NotBlankOrEmpty
+    @NotBlankOrEmpty(fieldName = "Dial")
     private String dial;
 
-    @NotBlankOrEmpty
+    @NotBlankOrEmpty(fieldName = "Code")
     private String code;
 }

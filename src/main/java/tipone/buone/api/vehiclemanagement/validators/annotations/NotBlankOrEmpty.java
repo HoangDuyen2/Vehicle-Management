@@ -11,7 +11,8 @@ import java.lang.annotation.*;
 @Target({ElementType.FIELD, ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface NotBlankOrEmpty {
-    String message() default "";
+    String message() default "{fieldName} must not be blank or empty";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
+    String fieldName();
 }

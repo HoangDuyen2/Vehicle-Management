@@ -1,0 +1,36 @@
+package tipone.buone.api.vehiclemanagement.controllers;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
+import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
+import tipone.buone.api.vehiclemanagement.services.CustomerService;
+
+@RestController
+@RequestMapping("/customers")
+@RequiredArgsConstructor
+@Tag(name = "Customer Management", description = "APIs to handle customer's features")
+public class CustomerController {
+    private final CustomerService customerService;
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @Operation(
+            summary = "Create a new customer",
+            description = "Adds a new customer to the system.")
+    @PostMapping
+    public ApiResponse add(@Valid @RequestBody CustomerDTO customerDTO){
+        customerService.add(customerDTO);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.CREATED.value());
+        apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.CREATED_CUSTOMER_SUCCESS);
+        return apiResponse;
+    }
+}
