@@ -21,14 +21,10 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public void add(CustomerDTO customerDTO) {
-        if (existsByFullName(customerDTO.getFullName()))
-            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Full name");
-        if (existsByTaxNumber(customerDTO.getTaxNumber()))
-            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Tax number");
-        if (existsByEmail(customerDTO.getEmail()))
-            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Email");
-        if (existsByPhone(customerDTO.getPhone()))
-            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Phone");
+        existsByFullName(customerDTO.getFullName());
+        existsByTaxNumber(customerDTO.getTaxNumber());
+        existsByEmail(customerDTO.getEmail());
+        existsByPhone(customerDTO.getPhone());
         Country country = countryService.findByCodeAndDial(customerDTO.getCode(), customerDTO.getDial());
         Customer customer = customerMapper.mapCustomerDTOToEntity(customerDTO, country);
         customer.setActive(true);
@@ -36,22 +32,34 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public boolean existsByTaxNumber(String taxNumber) {
-        return customerRepository.findByTaxNumber(taxNumber).isPresent();
+    public void existsByTaxNumber(String taxNumber) {
+        customerRepository.findByTaxNumber(taxNumber)
+                .ifPresent(c -> {
+                    throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's tax number");
+                });
     }
 
     @Override
-    public boolean existsByFullName(String fullName) {
-        return customerRepository.findByFullName(fullName).isPresent();
+    public void existsByFullName(String fullName) {
+        customerRepository.findByFullName(fullName)
+                .ifPresent(c -> {
+                    throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's name ");
+                });
     }
 
     @Override
-    public boolean existsByEmail(String email) {
-        return customerRepository.findByEmail(email).isPresent();
+    public void existsByEmail(String email) {
+        customerRepository.findByEmail(email)
+                .ifPresent(c -> {
+                    throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
+                });
     }
 
     @Override
-    public boolean existsByPhone(String phone) {
-        return customerRepository.findByPhone(phone).isPresent();
+    public void existsByPhone(String phone) {
+        customerRepository.findByPhone(phone)
+                .ifPresent(c -> {
+                    throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone");
+                });
     }
 }
