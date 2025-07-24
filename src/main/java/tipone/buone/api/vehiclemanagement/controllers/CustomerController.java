@@ -44,4 +44,16 @@ public class CustomerController {
         apiResponse.setMessage(MessageConstant.DELETED_CUSTOMER_SUCCESS);
         return apiResponse;
     }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @GetMapping("/{id}")
+    public ApiResponse getCustomerDetail(@PathVariable String id) {
+        CustomerDTO customerDTO = customerService.getCustomerDetail(id);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.FOUND_CUSTOMER_SUCCESS);
+        apiResponse.setData(customerDTO);
+        return apiResponse;
+    }
 }
