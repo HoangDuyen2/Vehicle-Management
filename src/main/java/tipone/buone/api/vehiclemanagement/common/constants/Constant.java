@@ -24,6 +24,7 @@ public class Constant {
             "/api/auth/verify-otp",
             "/api/auth/reset-password",
             "/api/auth/verify-registration",
+            "/api/auth/refresh-token",
             "/swagger-ui.html",
             "/swagger-ui/**",
             "/api/v3/api-docs/**"
