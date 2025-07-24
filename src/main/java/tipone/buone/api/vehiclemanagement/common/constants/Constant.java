@@ -29,4 +29,9 @@ public class Constant {
             "/api/v3/api-docs/**"
     };
     public static final String REFRESH_TOKEN = "Refresh-Token";
+
+    public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
+    public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
+    public static final String PHONE_REGEX = "^\\d{4,20}$";
+    public static final String TAX_NUMBER_REGEX = "^(?!.* {2,})(?!.*--)(?![-\\s])[0-9\\-\\s]{12,20}(?<![-\\s])$";
 }

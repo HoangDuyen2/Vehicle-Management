@@ -32,34 +32,38 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void existsByTaxNumber(String taxNumber) {
+    public boolean existsByTaxNumber(String taxNumber) {
         customerRepository.findByTaxNumber(taxNumber)
                 .ifPresent(c -> {
                     throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's tax number");
                 });
+        return false;
     }
 
     @Override
-    public void existsByFullName(String fullName) {
+    public boolean existsByFullName(String fullName) {
         customerRepository.findByFullName(fullName)
                 .ifPresent(c -> {
                     throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's name ");
                 });
+        return false;
     }
 
     @Override
-    public void existsByEmail(String email) {
+    public boolean existsByEmail(String email) {
         customerRepository.findByEmail(email)
                 .ifPresent(c -> {
                     throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
                 });
+        return false;
     }
 
     @Override
-    public void existsByPhone(String phone) {
+    public boolean existsByPhone(String phone) {
         customerRepository.findByPhone(phone)
                 .ifPresent(c -> {
                     throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone");
                 });
+        return false;
     }
 }

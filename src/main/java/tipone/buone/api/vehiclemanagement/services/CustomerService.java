@@ -4,8 +4,8 @@ import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
 
 public interface CustomerService {
     void add(CustomerDTO customerDTO);
-    void existsByTaxNumber(String taxNumber);
-    void existsByFullName(String fullName);
-    void existsByEmail(String email);
-    void existsByPhone(String phone);
+    boolean existsByTaxNumber(String taxNumber);
+    boolean existsByFullName(String fullName);
+    boolean existsByEmail(String email);
+    boolean existsByPhone(String phone);
 }

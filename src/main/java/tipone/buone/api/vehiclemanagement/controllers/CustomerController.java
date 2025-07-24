@@ -30,7 +30,7 @@ public class CustomerController {
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.CREATED.value());
         apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
-        apiResponse.setMessage(MessageConstant.CUSTOMER_SUCCESS);
+        apiResponse.setMessage(MessageConstant.CREATED_CUSTOMER_SUCCESS);
         return apiResponse;
     }
 }
