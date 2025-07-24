@@ -5,7 +5,8 @@ public class MessageConstant {
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
     public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
     public static final String PHONE_REGEX = "^\\d{4,20}$";
-    public static final String TAX_NUMBER_REGEX = "^[0-9\\- ]{12,20}$";
+    public static final String TAX_NUMBER_REGEX = "^(?!.* {2,})(?!.*--)(?![-\\s])[0-9\\-\\s]{12,20}(?<![-\\s])$";
+    ;
 
     public static final String INVALID_EMAIL = "Email cannot be empty and must be valid.";
     public static final String INVALID_PASSWORD = "Password must be 8–50 chars with uppercase, lowercase and number.";
