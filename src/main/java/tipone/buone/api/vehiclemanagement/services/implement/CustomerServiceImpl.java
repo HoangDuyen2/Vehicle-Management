@@ -25,6 +25,10 @@ public class CustomerServiceImpl implements CustomerService {
             throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Full name");
         if (existsByTaxNumber(customerDTO.getTaxNumber()))
             throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Tax number");
+        if (existsByEmail(customerDTO.getEmail()))
+            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Email");
+        if (existsByPhone(customerDTO.getPhone()))
+            throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Phone");
         Country country = countryService.findByCodeAndDial(customerDTO.getCode(), customerDTO.getDial());
         Customer customer = customerMapper.mapCustomerDTOToEntity(customerDTO, country);
         customer.setActive(true);
@@ -39,5 +43,15 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public boolean existsByFullName(String fullName) {
         return customerRepository.findByFullName(fullName).isPresent();
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return customerRepository.findByEmail(email).isPresent();
+    }
+
+    @Override
+    public boolean existsByPhone(String phone) {
+        return customerRepository.findByPhone(phone).isPresent();
     }
 }
