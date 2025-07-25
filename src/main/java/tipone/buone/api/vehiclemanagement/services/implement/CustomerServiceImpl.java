@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Country;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 import tipone.buone.api.vehiclemanagement.models.mappers.CustomerMapper;
@@ -56,5 +57,51 @@ public class CustomerServiceImpl implements CustomerService {
         Customer customer = customerRepository.findByIdWithCountryAndIsActiveTrue(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Customer"));
         return customerMapper.toDTO(customer);
+    }
+
+    @Override
+    public void update(String customerId, CustomerUpdateDTO customerUpdateDTO) {
+        Customer oldCustomer = findByIdAndIsActiveTrue(customerId);
+        Country oldCountry = oldCustomer.getCountry();
+        if (customerUpdateDTO.getFullName() != null) {
+            if(existsByFullName(customerUpdateDTO.getFullName())){
+                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's name");
+            }
+            oldCustomer.setFullName(customerUpdateDTO.getFullName());
+        }
+        if (customerUpdateDTO.getEmail() != null) {
+            if(existsByEmail(customerUpdateDTO.getEmail())){
+                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
+            }
+            oldCustomer.setEmail(customerUpdateDTO.getEmail());
+        }
+        if (customerUpdateDTO.getTaxNumber() != null) {
+            if(existsByTaxNumber(customerUpdateDTO.getTaxNumber())){
+                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's tax number");
+            }
+            oldCustomer.setTaxNumber(customerUpdateDTO.getTaxNumber());
+        }
+        if (customerUpdateDTO.getPhone() != null) {
+            if(existsByPhone(customerUpdateDTO.getPhone())){
+                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone number");
+            }
+            oldCustomer.setPhone(customerUpdateDTO.getPhone());
+        }
+        if (customerUpdateDTO.getAddress() != null) {
+            oldCustomer.setAddress(customerUpdateDTO.getAddress());
+        }
+        if (customerUpdateDTO.getDial() != null || customerUpdateDTO.getCode() != null) {
+            String newDial = customerUpdateDTO.getDial() != null ? customerUpdateDTO.getDial() : oldCountry.getDial();
+            String newCode = customerUpdateDTO.getCode() != null ? customerUpdateDTO.getCode() : oldCountry.getCode();
+            Country newCountry = countryService.findByCodeAndDial(newCode, newDial);
+            oldCustomer.setCountry(newCountry);
+        }
+        customerRepository.save(oldCustomer);
+    }
+
+    @Override
+    public Customer findByIdAndIsActiveTrue(String customerId) {
+        return customerRepository.findByIdAndIsActiveTrue(customerId)
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Customer"));
     }
 }
