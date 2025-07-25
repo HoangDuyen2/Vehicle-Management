@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
 
 @RestController
@@ -54,6 +55,20 @@ public class CustomerController {
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
         apiResponse.setMessage(MessageConstant.FOUND_CUSTOMER_SUCCESS);
         apiResponse.setData(customerDTO);
+        return apiResponse;
+    }
+
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @Operation(
+            summary = "Update a new customer",
+            description = "Update a new customer to the system.")
+    public ApiResponse update(@PathVariable String id, @Valid @RequestBody CustomerUpdateDTO customerUpdateDTO){
+        customerService.update(id, customerUpdateDTO);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.UPDATE_CUSTOMER_SUCCESS);
         return apiResponse;
     }
 }
