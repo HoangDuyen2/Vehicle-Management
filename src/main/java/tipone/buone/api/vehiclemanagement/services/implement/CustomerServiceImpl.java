@@ -64,4 +64,11 @@ public class CustomerServiceImpl implements CustomerService {
         customer.setActive(false);
         customerRepository.save(customer);
     }
+
+    @Override
+    public CustomerDTO getCustomerDetail(String id) {
+        Customer customer = customerRepository.findByIdWithCountry(id)
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Customer"));
+        return customerMapper.toDTO(customer);
+    }
 }

@@ -22,4 +22,5 @@ public class MessageConstant {
     public static final String TOKEN_REFRESH_SUCCESS = "Token refreshed successfully";
     public static final String CREATED_CUSTOMER_SUCCESS = "Customer created successfully";
     public static final String DELETED_CUSTOMER_SUCCESS = "Customer deleted successfully.";
+    public static final String FOUND_CUSTOMER_SUCCESS = "Customer fetched successfully";
 }

@@ -9,4 +9,5 @@ public interface CustomerService {
     boolean existsByEmail(String email);
     boolean existsByPhone(String phone);
     void deleteCustomer(String id);
+    CustomerDTO getCustomerDetail(String id);
 }
