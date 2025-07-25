@@ -1,6 +1,7 @@
 package tipone.buone.api.vehiclemanagement.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,7 @@ import tipone.buone.api.vehiclemanagement.services.CustomerService;
 @RestController
 @RequestMapping("/customers")
 @RequiredArgsConstructor
+@Tag(name = "Customer Management", description = "APIs to handle customer's features")
 public class CustomerController {
     private final CustomerService customerService;
 
