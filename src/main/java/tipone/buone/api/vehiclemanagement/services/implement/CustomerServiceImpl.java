@@ -1,6 +1,7 @@
 package tipone.buone.api.vehiclemanagement.services.implement;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
@@ -12,6 +13,7 @@ import tipone.buone.api.vehiclemanagement.repositories.CustomerRepository;
 import tipone.buone.api.vehiclemanagement.services.CountryService;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
@@ -53,5 +55,13 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public boolean existsByPhone(String phone) {
         return customerRepository.findByPhone(phone).isPresent();
+    }
+
+    @Override
+    public void deleteCustomer(String id) {
+        Customer customer = customerRepository.findByIdAndIsActiveTrue(id)
+                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Customer"));
+        customer.setActive(false);
+        customerRepository.save(customer);
     }
 }

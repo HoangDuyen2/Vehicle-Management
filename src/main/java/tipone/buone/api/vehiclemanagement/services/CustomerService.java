@@ -8,4 +8,5 @@ public interface CustomerService {
     boolean existsByFullName(String fullName);
     boolean existsByEmail(String email);
     boolean existsByPhone(String phone);
+    void deleteCustomer(String id);
 }
