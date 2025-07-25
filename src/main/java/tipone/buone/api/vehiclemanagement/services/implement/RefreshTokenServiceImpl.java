@@ -57,13 +57,22 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     }
 
     @Override
+    public RefreshToken findByRefreshTokenWithAccount(String refreshToken) {
+        return refreshTokenRepository.findByRefreshTokenWithAccount(refreshToken)
+                .orElseThrow(() -> {
+                    log.error(MessageConstant.REFRESH_TOKEN_NOT_FOUND, refreshToken);
+                    return new AppException(ErrorCode.INVALID_TOKEN);
+                });
+    }
+
+    @Override
     public RefreshToken save(RefreshToken refreshToken) {
         return refreshTokenRepository.save(refreshToken);
     }
 
     @Override
     public RefreshToken validateRefreshToken(String refreshToken) {
-        RefreshToken token = findByRefreshToken(refreshToken);
+        RefreshToken token = findByRefreshTokenWithAccount(refreshToken);
         if (token.isRevoked()){
             log.error(MessageConstant.REFRESH_TOKEN_IS_REVOKED, refreshToken);
             throw new AppException(ErrorCode.INVALID_TOKEN);

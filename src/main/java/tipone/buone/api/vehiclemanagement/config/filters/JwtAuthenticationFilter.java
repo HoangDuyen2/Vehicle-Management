@@ -12,7 +12,9 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
+import tipone.buone.api.vehiclemanagement.models.entities.RefreshToken;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
+import tipone.buone.api.vehiclemanagement.services.RefreshTokenService;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -21,6 +23,7 @@ import java.util.Arrays;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final UserDetailsService userDetailsService;
+    private final RefreshTokenService refreshTokenService;
     private final JwtService jwtService;
 
     @Override
@@ -32,14 +35,39 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        String path = request.getRequestURI();
+        if(Constant.REFRESH_TOKEN_ENDPOINT.equals(path)){
+            handleRefreshTokenRequest(request, response, filterChain);
+            return;
+        }
+        handleNormalRequest(request, response, filterChain);
+    }
+
+    private void handleRefreshTokenRequest(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException{
+        String refreshToken = request.getHeader(Constant.REFRESH_TOKEN);
+        if(refreshToken != null){
+            RefreshToken validatedToken = refreshTokenService.validateRefreshToken(refreshToken);
+            String email = validatedToken.getAccount().getEmail();
+            setAuthenticationToSecurityContext(email);
+        }
+        filterChain.doFilter(request, response);
+    }
+
+    private void handleNormalRequest(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+        throws ServletException, IOException{
         String token = jwtService.getToken(request);
         if (token != null && jwtService.validateToken(token)) {
             String email = jwtService.extractEmail(token);
-            UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-            UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+            setAuthenticationToSecurityContext(email);
         }
         filterChain.doFilter(request, response);
+    }
+
+    private void setAuthenticationToSecurityContext(String email) {
+        UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+        UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 }

@@ -24,11 +24,11 @@ public class Constant {
             "/api/auth/verify-otp",
             "/api/auth/reset-password",
             "/api/auth/verify-registration",
-            "/api/auth/refresh-token",
             "/swagger-ui.html",
             "/swagger-ui/**",
             "/api/v3/api-docs/**"
     };
+    public static final String REFRESH_TOKEN_ENDPOINT = "/api/auth/refresh-token";
     public static final String REFRESH_TOKEN = "Refresh-Token";
 
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
