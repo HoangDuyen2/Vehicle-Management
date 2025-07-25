@@ -28,6 +28,7 @@ public class Constant {
             "/swagger-ui/**",
             "/api/v3/api-docs/**"
     };
+    public static final String REFRESH_TOKEN_ENDPOINT = "/api/auth/refresh-token";
     public static final String REFRESH_TOKEN = "Refresh-Token";
 
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";

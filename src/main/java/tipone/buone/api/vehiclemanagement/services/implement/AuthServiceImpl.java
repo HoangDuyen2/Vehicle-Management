@@ -20,7 +20,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public TokenDTO refreshToken(String refreshToken) {
-        RefreshToken token = refreshTokenService.validateRefreshToken(refreshToken);
+        RefreshToken token = refreshTokenService.findByRefreshToken(refreshToken);
         Account account = token.getAccount();
         Set<String> roleNames = account.getRoles().stream()
                 .map(role -> role.getName().name())
