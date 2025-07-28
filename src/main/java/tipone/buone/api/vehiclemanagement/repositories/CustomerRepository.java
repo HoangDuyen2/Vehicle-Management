@@ -17,4 +17,19 @@ public interface CustomerRepository extends JpaRepository<Customer, String> {
     Optional<Customer> findByIdAndIsActiveTrue(String id);
     @Query("SELECT c FROM customers c JOIN FETCH c.country WHERE c.id = :id AND c.isActive = true")
     Optional<Customer> findByIdWithCountry(@Param("id") String id);
+    @Query(value = """
+                SELECT
+                    CASE
+                        WHEN EXISTS (
+                            SELECT 1 FROM customers c WHERE c.id <> :currentId AND c.email = :email AND :email IS NOT NULL
+                        ) THEN 'EMAIL'
+                        WHEN EXISTS (
+                            SELECT 1 FROM customers c WHERE c.id <> :currentId AND c.phone = :phone AND :phone IS NOT NULL
+                        ) THEN 'PHONE'
+                        ELSE 'NONE'
+                    END
+            """, nativeQuery = true)
+    String checkDuplicateFields(@Param("currentId") String currentId,
+                                @Param("email") String email,
+                                @Param("phone") String phone);
 }
