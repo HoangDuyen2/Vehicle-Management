@@ -10,12 +10,13 @@ public class MessageConstant {
     public static final String REFRESH_TOKEN_NOT_FOUND = "Refresh token [{}] does not exist";
     public static final String REFRESH_TOKEN_IS_REVOKED = "Refresh token [{}] is revoked";
     public static final String REFRESH_TOKEN_IS_EXPIRED = "Refresh token [{}] is expired";
-
+    public static final String KEY_WORD_TOO_LONG = "Keyword is too long";
+    public static final String PAGE_MIN = "Page index must be zero or greater.";
+    public static final String PAGE_SIZE_MAX = "Page size must not exceed 100.";
     public static final String LOGIN_SUCCESS = "Login successful";
     public static final String LOGOUT_SUCCESS = "Logout successful";
     public static final String REGISTER_SUCCESS = "Email verified successfully. Please check your email for the OTP.";
     public static final String VERIFY_REGISTRATION_SUCCESS = "Your account has been successfully registered.";
-    public static final String USER_FOUND_SUCCESS = "User found successfully";
     public static final String RESEND_OTP_SUCCESS = "Verification code has been sent to your email.";
     public static final String VERIFY_SUCCESS = "OTP verified successfully.";
     public static final String RESET_PASSWORD_SUCCESS = "Password has been reset successfully.";
@@ -24,4 +25,5 @@ public class MessageConstant {
     public static final String DELETED_CUSTOMER_SUCCESS = "Customer deleted successfully.";
     public static final String FOUND_CUSTOMER_SUCCESS = "Customer fetched successfully";
     public static final String UPDATE_CUSTOMER_SUCCESS = "Customer updated successfully";
+    public static final String CUSTOMER_LIST_SUCCESS = "Customer list fetched successfully.";
 }

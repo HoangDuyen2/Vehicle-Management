@@ -3,11 +3,17 @@ package tipone.buone.api.vehiclemanagement.services.implement;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.*;
 import tipone.buone.api.vehiclemanagement.models.entities.Country;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 import tipone.buone.api.vehiclemanagement.models.mappers.CustomerMapper;
@@ -18,6 +24,8 @@ import tipone.buone.api.vehiclemanagement.specifications.CustomerSpecification;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 
 @Slf4j
 @Service
@@ -108,5 +116,43 @@ public class CustomerServiceImpl implements CustomerService {
     public Customer findByIdAndIsActiveTrue(String customerId) {
         return customerRepository.findByIdAndIsActiveTrue(customerId)
                 .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Customer"));
+    }
+
+    @Override
+    public CustomerListDTO search(CustomerSearchDTO request) {
+        Pageable pageable = toPageable(request.getSortedBy(), request.getPagination());
+        String keyword = (request.getSearchedBy() != null && !request.getSearchedBy().isBlank())
+                ? "%" + request.getSearchedBy().toLowerCase()
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_") + "%"
+                : null;
+
+        Page<CustomerProjection> page = customerRepository.findAllByKeyword(keyword, pageable);
+
+        List<CustomerDTO> rows = page.getContent().stream().map(projection -> CustomerDTO.builder()
+                .id(projection.getId())
+                .fullName(projection.getFullName())
+                .email(projection.getEmail())
+                .phone(projection.getPhone())
+                .taxNumber(projection.getTaxNumber())
+                .address(projection.getAddress())
+                .dial(projection.getDial())
+                .code(projection.getCode())
+                .build()).toList();
+
+        return new CustomerListDTO(rows, page.getTotalElements());
+    }
+    private Pageable toPageable(List<SortModelDTO> sortModel, PaginationDTO pagination) {
+        List<Sort.Order> orders = new ArrayList<>();
+        for (SortModelDTO sort : sortModel) {
+            if (!Constant.ALLOWED_SORT_FIELDS.contains(sort.getField())) {
+                throw new AppException(ErrorCode.VALIDATION_ERROR);
+            }
+            String field = sort.getField();
+            Sort.Direction dir = Sort.Direction.fromString(sort.getSort().name());
+            orders.add(new Sort.Order(dir, field));
+        }
+        return PageRequest.of(pagination.getPage(), pagination.getPageSize(), Sort.by(orders));
     }
 }

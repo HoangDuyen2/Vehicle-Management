@@ -3,6 +3,8 @@ package tipone.buone.api.vehiclemanagement.services;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerListDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerSearchDTO;
 
 public interface CustomerService {
     void add(CustomerDTO customerDTO);
@@ -12,4 +14,5 @@ public interface CustomerService {
     CustomerDTO getCustomerDetail(String id);
     void update(String customerId, CustomerUpdateDTO customerUpdateDTO);
     Customer findByIdAndIsActiveTrue(String customerId);
+    CustomerListDTO search(CustomerSearchDTO request);
 }
