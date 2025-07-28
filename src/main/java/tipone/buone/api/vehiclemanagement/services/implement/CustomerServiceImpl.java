@@ -46,8 +46,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public void deleteCustomer(String id) {
-        Customer customer = customerRepository.findByIdAndIsActiveTrue(id)
-                .orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Customer"));
+        Customer customer = findByIdAndIsActiveTrue(id);
         customer.setActive(false);
         customerRepository.save(customer);
     }
@@ -63,28 +62,25 @@ public class CustomerServiceImpl implements CustomerService {
     public void update(String customerId, CustomerUpdateDTO customerUpdateDTO) {
         Customer oldCustomer = findByIdAndIsActiveTrue(customerId);
         Country oldCountry = oldCustomer.getCountry();
+        String duplicateField = customerRepository.checkDuplicateFields(customerId,  customerUpdateDTO.getEmail(), customerUpdateDTO.getPhone());
+        switch (duplicateField){
+            case "EMAIL":
+                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
+            case "PHONE":
+                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone number");
+            case "NONE":
+                break;
+        }
         if (customerUpdateDTO.getFullName() != null) {
-            if(existsByFullName(customerUpdateDTO.getFullName())){
-                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's name");
-            }
             oldCustomer.setFullName(customerUpdateDTO.getFullName());
         }
         if (customerUpdateDTO.getEmail() != null) {
-            if(existsByEmail(customerUpdateDTO.getEmail())){
-                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
-            }
             oldCustomer.setEmail(customerUpdateDTO.getEmail());
         }
         if (customerUpdateDTO.getTaxNumber() != null) {
-            if(existsByTaxNumber(customerUpdateDTO.getTaxNumber())){
-                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's tax number");
-            }
             oldCustomer.setTaxNumber(customerUpdateDTO.getTaxNumber());
         }
         if (customerUpdateDTO.getPhone() != null) {
-            if(existsByPhone(customerUpdateDTO.getPhone())){
-                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone number");
-            }
             oldCustomer.setPhone(customerUpdateDTO.getPhone());
         }
         if (customerUpdateDTO.getAddress() != null) {
