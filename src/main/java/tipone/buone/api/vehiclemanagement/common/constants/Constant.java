@@ -2,8 +2,6 @@ package tipone.buone.api.vehiclemanagement.common.constants;
 
 import tipone.buone.api.vehiclemanagement.models.entities.*;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 
 public class Constant {

@@ -1,7 +1,6 @@
 package tipone.buone.api.vehiclemanagement.common.base;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 

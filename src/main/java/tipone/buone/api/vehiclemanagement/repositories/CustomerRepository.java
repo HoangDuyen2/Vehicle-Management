@@ -10,11 +10,9 @@ import java.util.Optional;
 
 @Repository
 public interface CustomerRepository extends JpaRepository<Customer, String> {
-    Optional<Customer> findByTaxNumber(String taxNumber);
-    Optional<Customer> findByFullName(String fullName);
     Optional<Customer> findByPhone(String phone);
     Optional<Customer> findByEmail(String email);
     Optional<Customer> findByIdAndIsActiveTrue(String id);
     @Query("SELECT c FROM customers c JOIN FETCH c.country WHERE c.id = :id AND c.isActive = true")
-    Optional<Customer> findByIdWithCountry(@Param("id") String id);
+    Optional<Customer> findByIdWithCountryAndIsActiveTrue(@Param("id") String id);
 }
