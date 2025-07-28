@@ -11,7 +11,7 @@ import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Customer extends BaseEntity {
-    @Column(name = "full_name", unique = true, nullable = false, columnDefinition = "VARCHAR(500)")
+    @Column(name = "full_name", nullable = false, columnDefinition = "VARCHAR(500)")
     private String fullName;
 
     @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(500)")
@@ -20,7 +20,7 @@ public class Customer extends BaseEntity {
     @Column(unique = true, nullable = false, columnDefinition = "VARCHAR(20)")
     private String phone;
 
-    @Column(name = "tax_number", unique = true, nullable = false, columnDefinition = "VARCHAR(20)")
+    @Column(name = "tax_number", nullable = false, columnDefinition = "VARCHAR(20)")
     private String taxNumber;
 
     @Column(nullable = false, columnDefinition = "TEXT")
