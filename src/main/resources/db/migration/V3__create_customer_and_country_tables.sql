@@ -9,10 +9,10 @@ CREATE TABLE countries (
 
 CREATE TABLE customers (
     id VARCHAR(20) PRIMARY KEY,
-    full_name VARCHAR(500) NOT NULL,
+    full_name VARCHAR(500) NOT NULL UNIQUE,
     email VARCHAR(500) NOT NULL UNIQUE,
     phone VARCHAR(20) NOT NULL UNIQUE,
-    tax_number VARCHAR(20) NOT NULL,
+    tax_number VARCHAR(20) NOT NULL UNIQUE,
     address TEXT NOT NULL,
     is_active TINYINT(1) NOT NULL,
     country_id VARCHAR(20) NOT NULL,
