@@ -2,6 +2,7 @@ package tipone.buone.api.vehiclemanagement.services.implement;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
@@ -13,6 +14,10 @@ import tipone.buone.api.vehiclemanagement.models.mappers.CustomerMapper;
 import tipone.buone.api.vehiclemanagement.repositories.CustomerRepository;
 import tipone.buone.api.vehiclemanagement.services.CountryService;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
+import tipone.buone.api.vehiclemanagement.specifications.CustomerSpecification;
+
+import java.util.List;
+import java.util.Objects;
 
 @Slf4j
 @Service
@@ -62,14 +67,18 @@ public class CustomerServiceImpl implements CustomerService {
     public void update(String customerId, CustomerUpdateDTO customerUpdateDTO) {
         Customer oldCustomer = findByIdAndIsActiveTrue(customerId);
         Country oldCountry = oldCustomer.getCountry();
-        String duplicateField = customerRepository.checkDuplicateFields(customerId,  customerUpdateDTO.getEmail(), customerUpdateDTO.getPhone());
-        switch (duplicateField){
-            case "EMAIL":
+        Specification<Customer> spec = CustomerSpecification.checkDuplicateFields(
+                customerId,
+                customerUpdateDTO.getEmail(),
+                customerUpdateDTO.getPhone());
+        List<Customer> results = customerRepository.findAll(spec);
+        for (Customer customer : results) {
+            if (Objects.equals(customerUpdateDTO.getEmail(), customer.getEmail())){
                 throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
-            case "PHONE":
+            }
+            if (Objects.equals(customerUpdateDTO.getPhone(), customer.getPhone())){
                 throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone number");
-            case "NONE":
-                break;
+            }
         }
         if (customerUpdateDTO.getFullName() != null) {
             oldCustomer.setFullName(customerUpdateDTO.getFullName());
