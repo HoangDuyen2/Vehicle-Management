@@ -11,10 +11,7 @@ import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.BaseSearchDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.CustomerListDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.CustomerSearchDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
-import tipone.buone.api.vehiclemanagement.models.dto.PageResponse;
 import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListResponse;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
 
