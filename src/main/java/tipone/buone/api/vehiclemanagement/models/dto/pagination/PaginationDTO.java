@@ -1,15 +1,13 @@
-package tipone.buone.api.vehiclemanagement.models.dto;
+package tipone.buone.api.vehiclemanagement.models.dto.pagination;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class PaginationDTO {

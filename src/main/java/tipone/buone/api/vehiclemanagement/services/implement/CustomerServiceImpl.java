@@ -6,9 +6,12 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
+import tipone.buone.api.vehiclemanagement.common.utils.PaginationUtil;
+import tipone.buone.api.vehiclemanagement.common.utils.SearchUtil;
+import tipone.buone.api.vehiclemanagement.common.utils.SpecificationBuilderUtil;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
@@ -119,40 +122,17 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public CustomerListDTO search(CustomerSearchDTO request) {
-        Pageable pageable = toPageable(request.getSortedBy(), request.getPagination());
-        String keyword = (request.getSearchedBy() != null && !request.getSearchedBy().isBlank())
-                ? "%" + request.getSearchedBy().toLowerCase()
-                .replace("\\", "\\\\")
-                .replace("%", "\\%")
-                .replace("_", "\\_") + "%"
-                : null;
-
-        Page<CustomerProjection> page = customerRepository.findAllByKeyword(keyword, pageable);
-
-        List<CustomerDTO> rows = page.getContent().stream().map(projection -> CustomerDTO.builder()
-                .id(projection.getId())
-                .fullName(projection.getFullName())
-                .email(projection.getEmail())
-                .phone(projection.getPhone())
-                .taxNumber(projection.getTaxNumber())
-                .address(projection.getAddress())
-                .dial(projection.getDial())
-                .code(projection.getCode())
-                .build()).toList();
-
-        return new CustomerListDTO(rows, page.getTotalElements());
-    }
-    private Pageable toPageable(List<SortModelDTO> sortModel, PaginationDTO pagination) {
-        List<Sort.Order> orders = new ArrayList<>();
-        for (SortModelDTO sort : sortModel) {
-            if (!Constant.ALLOWED_SORT_FIELDS.contains(sort.getField())) {
-                throw new AppException(ErrorCode.VALIDATION_ERROR);
-            }
-            String field = sort.getField();
-            Sort.Direction dir = Sort.Direction.fromString(sort.getSort().name());
-            orders.add(new Sort.Order(dir, field));
-        }
-        return PageRequest.of(pagination.getPage(), pagination.getPageSize(), Sort.by(orders));
+    public PageResponse<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request) {
+        Pageable pageable = PaginationUtil.toPageable(request.getSortedBy(), request.getPagination());
+        String keyword = SearchUtil.buildSearchKeyword(request.getSearchedBy());
+        Specification<Customer> spec = SpecificationBuilderUtil.buildSearchSpec(
+                keyword,
+                Constant.CUSTOMER_SEARCH_FIELDS,
+                Constant.FETCH_RELATIONS_WITH_CUSTOMER,
+                "isActive"
+        );
+        Page<Customer> page = customerRepository.findAll(spec, pageable);
+        List<CustomerDTO> rows = page.getContent().stream().map(customerMapper::toDTO).toList();
+        return new PageResponse<>(rows, (int) page.getTotalElements());
     }
 }
