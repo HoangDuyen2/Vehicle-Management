@@ -30,7 +30,7 @@ public class Constant {
     public static final String REFRESH_TOKEN_ENDPOINT = "/api/auth/refresh-token";
     public static final String REFRESH_TOKEN = "Refresh-Token";
     public static final Set<String> CUSTOMER_SORT_FIELDS = Set.of(
-            "id","fullName", "email", "address", "taxNumber", "phone"
+            "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
     );
     public static final Set<String> CUSTOMER_SEARCH_FIELDS = Set.of(
             "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"

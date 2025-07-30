@@ -15,6 +15,7 @@ import tipone.buone.api.vehiclemanagement.models.dto.CustomerListDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerSearchDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.PageResponse;
+import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListResponse;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
 
 @RestController
@@ -64,7 +65,7 @@ public class CustomerController {
     @PreAuthorize("hasAuthority('ADMIN')")
     @PostMapping("/list")
     public ApiResponse searchCustomers(@Valid @RequestBody BaseSearchDTO<CustomerDTO> request) {
-        PageResponse<CustomerDTO> list = customerService.search(request);
+        PageListResponse<CustomerDTO> list = customerService.search(request);
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.OK.value());
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
