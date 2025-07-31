@@ -8,7 +8,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class PageListResponse<T> {
+public class PageListDTO<T> {
     List<T> items;
     int count;
 }

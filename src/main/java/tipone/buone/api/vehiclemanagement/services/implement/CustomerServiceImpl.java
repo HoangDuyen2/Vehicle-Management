@@ -4,9 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.common.utils.Util;
@@ -15,7 +13,7 @@ import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.*;
-import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListResponse;
+import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Country;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 import tipone.buone.api.vehiclemanagement.models.mappers.CustomerMapper;
@@ -26,8 +24,6 @@ import tipone.buone.api.vehiclemanagement.specifications.CustomerSpecification;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
 
 @Slf4j
 @Service
@@ -121,7 +117,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public PageListResponse<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request) {
+    public PageListDTO<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request) {
         Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination());
         String keyword = Util.buildSearchKeyword(request.getSearchedBy());
         Specification<Customer> spec = Util.buildSearchSpec(
@@ -132,6 +128,6 @@ public class CustomerServiceImpl implements CustomerService {
         );
         Page<Customer> page = customerRepository.findAll(spec, pageable);
         List<CustomerDTO> rows = page.getContent().stream().map(customerMapper::toDTO).toList();
-        return new PageListResponse<>(rows, (int) page.getTotalElements());
+        return new PageListDTO<>(rows, (int) page.getTotalElements());
     }
 }
