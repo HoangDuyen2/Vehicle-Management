@@ -3,6 +3,7 @@ package tipone.buone.api.vehiclemanagement.common.constants;
 import tipone.buone.api.vehiclemanagement.models.entities.*;
 
 import java.util.Map;
+import java.util.Set;
 
 public class Constant {
     public static final Map<Class<?>, String> PREFIX_ENTITIES = Map.of(
@@ -28,7 +29,16 @@ public class Constant {
     };
     public static final String REFRESH_TOKEN_ENDPOINT = "/api/auth/refresh-token";
     public static final String REFRESH_TOKEN = "Refresh-Token";
+    public static final Set<String> CUSTOMER_SORT_FIELDS = Set.of(
+            "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
+    );
+    public static final Set<String> CUSTOMER_SEARCH_FIELDS = Set.of(
+            "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
+    );
 
+    public static final Set<String> FETCH_RELATIONS_WITH_CUSTOMER  = Set.of(
+            "country"
+    );
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
     public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
     public static final String PHONE_REGEX = "^\\d{4,20}$";

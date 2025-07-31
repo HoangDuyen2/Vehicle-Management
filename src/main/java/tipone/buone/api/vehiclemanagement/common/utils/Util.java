@@ -1,9 +1,22 @@
 package tipone.buone.api.vehiclemanagement.common.utils;
 
+import jakarta.persistence.criteria.*;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
+import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
+import tipone.buone.api.vehiclemanagement.exceptions.AppException;
+import tipone.buone.api.vehiclemanagement.models.dto.pagination.PaginationDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.pagination.SortDTO;
+import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Util {
@@ -43,5 +56,60 @@ public class Util {
                 .mapToObj(NUMBERS::charAt)
                 .map(Object::toString)
                 .collect(Collectors.joining());
+    }
+
+    public static Pageable toPageable(List<SortDTO> sortModels, PaginationDTO pagination) {
+        List<Sort.Order> orders = new ArrayList<>();
+        if (sortModels != null) {
+            for (SortDTO sort : sortModels) {
+                if (!Constant.CUSTOMER_SORT_FIELDS.contains(sort.getField())) {
+                    throw new AppException(ErrorCode.VALIDATION_ERROR, "Invalid sort field: " + sort.getField());
+                }
+                Sort.Direction dir = Sort.Direction.fromString(sort.getSort().name());
+                orders.add(new Sort.Order(dir, sort.getField()));
+            }
+        }
+        return PageRequest.of(pagination.getPage(), pagination.getPageSize(), Sort.by(orders));
+    }
+
+    public static String buildSearchKeyword(String input) {
+        if (input == null || input.isBlank()) return null;
+        return "%" + input.toLowerCase()
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_") + "%";
+    }
+
+    public static <T> Specification<T> buildSearchSpec(String keyword, Set<String> searchableFields, Set<String> fetchRelations, String isActiveField) {
+        return (root, query, cb) -> {
+            if (fetchRelations != null && query.getResultType().equals(Customer.class)) {
+                for (String relation : fetchRelations) {
+                    FetchParent<?, ?> fetch = root;
+                    for (String part : relation.split("\\.")) {
+                        fetch = fetch.fetch(part, JoinType.LEFT);
+                    }
+                }
+                query.distinct(true);
+            }
+
+            List<Predicate> predicates = new ArrayList<>();
+            if (isActiveField != null && !isActiveField.isBlank()) {
+                predicates.add(cb.isTrue(root.get(isActiveField)));
+            }
+            if (keyword != null && !keyword.isBlank()) {
+                List<Predicate> searchPredicates = new ArrayList<>();
+                for (String field : searchableFields) {
+                    Path<?> path = root;
+                    for (String part : field.split("\\.")) {
+                        path = path.get(part);
+                    }
+                    Expression<String> expression = cb.lower(path.as(String.class));
+                    searchPredicates.add(cb.like(expression, keyword, '\\'));
+                }
+                predicates.add(cb.or(searchPredicates.toArray(new Predicate[0])));
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
     }
 }
