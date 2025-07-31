@@ -1,25 +1,46 @@
 package tipone.buone.api.vehiclemanagement.common.constants;
 
-import tipone.buone.api.vehiclemanagement.models.entities.Account;
-import tipone.buone.api.vehiclemanagement.models.entities.RefreshToken;
-import tipone.buone.api.vehiclemanagement.models.entities.Role;
+import tipone.buone.api.vehiclemanagement.models.entities.*;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class Constant {
     public static final Map<Class<?>, String> PREFIX_ENTITIES = Map.of(
             Account.class, "ACC",
             RefreshToken.class, "RTK",
-            Role.class, "ROL"
+            Role.class, "ROL",
+            Country.class, "COU",
+            Customer.class, "CUS"
     );
     public static final String DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
     public static final String TIMEZONE_VIETNAM = "Asia/Ho_Chi_Minh";
-    public static final List<String> PUBLIC_ENDPOINTS = Arrays.asList(
-            "/auth/login",
-            "/auth/register",
+    public static final String[] PUBLIC_ENDPOINTS = {
+            "/api/awake",
+            "/api/auth/login",
+            "/api/auth/register",
+            "/api/auth/forgot-password",
+            "/api/auth/verify-otp",
+            "/api/auth/reset-password",
+            "/api/auth/verify-registration",
             "/swagger-ui.html",
-            "/v3/api-docs"
+            "/swagger-ui/**",
+            "/api/v3/api-docs/**"
+    };
+    public static final String REFRESH_TOKEN_ENDPOINT = "/api/auth/refresh-token";
+    public static final String REFRESH_TOKEN = "Refresh-Token";
+    public static final Set<String> CUSTOMER_SORT_FIELDS = Set.of(
+            "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
     );
+    public static final Set<String> CUSTOMER_SEARCH_FIELDS = Set.of(
+            "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
+    );
+
+    public static final Set<String> FETCH_RELATIONS_WITH_CUSTOMER  = Set.of(
+            "country"
+    );
+    public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
+    public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
+    public static final String PHONE_REGEX = "^\\d{4,20}$";
+    public static final String TAX_NUMBER_REGEX = "^(?!.* {2,})(?!.*--)(?![-\\s])[0-9\\-\\s]{12,20}(?<![-\\s])$";
 }

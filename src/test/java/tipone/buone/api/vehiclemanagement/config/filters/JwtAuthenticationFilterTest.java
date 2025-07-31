@@ -14,11 +14,16 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import tipone.buone.api.vehiclemanagement.enums.RoleType;
 import tipone.buone.api.vehiclemanagement.services.JwtService;
 
 import java.io.IOException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.mockito.Mockito.*;
@@ -28,6 +33,9 @@ class JwtAuthenticationFilterTest {
 
     @Mock
     private JwtService jwtService;
+
+    @Mock
+    private UserDetailsService userDetailsService;
 
     @Mock
     private HttpServletRequest request;
@@ -45,7 +53,8 @@ class JwtAuthenticationFilterTest {
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
     private final String validToken = "valid.jwt.token";
-    private final String testUserId = "user";
+    private final String testEmail = "test@gmail.com";
+    private UserDetails mockUserDetails;
     private final Set<String> testRoles = Arrays.stream(RoleType.values())
             .map(Enum::name)
             .collect(Collectors.toSet());
@@ -54,27 +63,31 @@ class JwtAuthenticationFilterTest {
     void setUp() {
         // Setup SecurityContextHolder with mock SecurityContext
         SecurityContextHolder.setContext(securityContext);
+        List<SimpleGrantedAuthority> authorities = testRoles.stream()
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                .collect(Collectors.toList());
+        mockUserDetails = User.builder()
+                .username(testEmail)
+                .password("password")
+                .authorities(authorities)
+                .build();
     }
 
     @Test
     void doFilterInternal_WithValidToken_ShouldSetAuthentication() throws ServletException, IOException {
         when(jwtService.getToken(request)).thenReturn(validToken);
         when(jwtService.validateToken(validToken)).thenReturn(true);
-        when(jwtService.extractId(validToken)).thenReturn(testUserId);
-        when(jwtService.extractRoles(validToken)).thenReturn(testRoles);
+        when(jwtService.extractEmail(validToken)).thenReturn(testEmail);
+        when(userDetailsService.loadUserByUsername(testEmail)).thenReturn(mockUserDetails);
 
         jwtAuthenticationFilter.doFilterInternal(request, response, filterChain);
 
-        List<SimpleGrantedAuthority> authorities = testRoles.stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
-                .collect(Collectors.toList());
-
         UsernamePasswordAuthenticationToken expectedAuth =
-            new UsernamePasswordAuthenticationToken(
-                testUserId,
-                null,
-                authorities
-            );
+                new UsernamePasswordAuthenticationToken(
+                        mockUserDetails,
+                        null,
+                        mockUserDetails.getAuthorities()
+                );
 
         // Verify that setAuthentication is called with correct authentication object
         verify(securityContext).setAuthentication(expectedAuth);
@@ -89,9 +102,9 @@ class JwtAuthenticationFilterTest {
         jwtAuthenticationFilter.doFilterInternal(request, response, filterChain);
 
         verify(securityContext, never()).setAuthentication(any());
-        
+
         verify(filterChain).doFilter(request, response);
-        
+
         verify(jwtService, never()).validateToken(any());
         verify(jwtService, never()).extractId(any());
         verify(jwtService, never()).extractRoles(any());
@@ -106,9 +119,9 @@ class JwtAuthenticationFilterTest {
         jwtAuthenticationFilter.doFilterInternal(request, response, filterChain);
 
         verify(securityContext, never()).setAuthentication(any());
-        
+
         verify(filterChain).doFilter(request, response);
-        
+
         verify(jwtService, never()).extractId(any());
         verify(jwtService, never()).extractRoles(any());
     }
