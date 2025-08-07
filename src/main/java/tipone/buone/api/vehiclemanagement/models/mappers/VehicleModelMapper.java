@@ -18,7 +18,6 @@ public interface VehicleModelMapper {
                 .code(vehicleModelDTO.getCode())
                 .name(vehicleModelDTO.getName())
                 .type(vehicleModelDTO.getType())
-                .isActive(vehicleModelDTO.isActive())
                 .build();
         if (customer != null)
             vehicleModel.setCustomer(customer);
