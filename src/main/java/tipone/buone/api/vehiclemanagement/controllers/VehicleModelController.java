@@ -1,14 +1,14 @@
 package tipone.buone.api.vehiclemanagement.controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
+import tipone.buone.api.vehiclemanagement.models.dto.VehicleModelDTO;
 import tipone.buone.api.vehiclemanagement.services.VehicleModelService;
 
 @RestController
@@ -16,6 +16,18 @@ import tipone.buone.api.vehiclemanagement.services.VehicleModelService;
 @RequiredArgsConstructor
 public class VehicleModelController {
     private final VehicleModelService vehicleModelService;
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @PostMapping
+    public ApiResponse add(@Valid @RequestBody VehicleModelDTO vehicleModelDTO){
+        vehicleModelService.add(vehicleModelDTO);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.CREATED.value());
+        apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.CREATED_CUSTOMER_SUCCESS);
+        return apiResponse;
+    }
 
     @PreAuthorize("hasAuthority('ADMIN')")
     @DeleteMapping("/{id}")
