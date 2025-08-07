@@ -1,6 +1,5 @@
 package tipone.buone.api.vehiclemanagement.controllers;
 
-import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -8,7 +7,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
+import tipone.buone.api.vehiclemanagement.models.dto.BaseSearchDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.VehicleModelDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListDTO;
 import tipone.buone.api.vehiclemanagement.services.VehicleModelService;
 
 @RestController
@@ -37,6 +38,18 @@ public class VehicleModelController {
         apiResponse.setCode(HttpStatus.OK.value());
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
         apiResponse.setMessage(MessageConstant.DELETED_VEHICLE_MODEL_SUCCESS);
+        return apiResponse;
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @PostMapping("/list")
+    public ApiResponse searchVehicleModels(@Valid @RequestBody BaseSearchDTO<VehicleModelDTO> request) {
+        PageListDTO<VehicleModelDTO> list = vehicleModelService.search(request);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.VEHICLE_MODEL_LIST_SUCCESS);
+        apiResponse.setData(list);
         return apiResponse;
     }
 }

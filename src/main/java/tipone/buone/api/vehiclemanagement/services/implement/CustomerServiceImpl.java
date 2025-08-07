@@ -118,7 +118,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public PageListDTO<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request) {
-        Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination());
+        Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination(), Constant.CUSTOMER_SORT_FIELDS);
         String keyword = Util.buildSearchKeyword(request.getSearchedBy());
         Specification<Customer> spec = Util.buildSearchSpec(
                 keyword,
