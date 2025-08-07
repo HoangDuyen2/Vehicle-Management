@@ -30,4 +30,5 @@ public class MessageConstant {
     public static final String UPDATE_CUSTOMER_SUCCESS = "Customer updated successfully";
     public static final String CUSTOMER_LIST_SUCCESS = "Customer list fetched successfully.";
     public static final String CREATED_VEHICLE_MODEL_SUCCESS = "Vehicle model created successfully";
+    public static final String UPDATE_VEHICLE_MODEL_SUCCESS = "Vehicle model updated successfully";
 }

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.VehicleModelDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.VehicleModelUpdateDTO;
 import tipone.buone.api.vehiclemanagement.services.VehicleModelService;
 
 @RestController
@@ -37,6 +38,19 @@ public class VehicleModelController {
         apiResponse.setCode(HttpStatus.OK.value());
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
         apiResponse.setMessage(MessageConstant.DELETED_VEHICLE_MODEL_SUCCESS);
+        return apiResponse;
+    }
+
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @Operation(summary = "Update a vehicle model",
+            description = "Update a vehicle to the system.")
+    public ApiResponse update(@PathVariable String id, @Valid @RequestBody VehicleModelUpdateDTO vehicleModelUpdateDTO){
+        vehicleModelService.update(vehicleModelUpdateDTO, id);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setMessage(MessageConstant.UPDATE_VEHICLE_MODEL_SUCCESS);
         return apiResponse;
     }
 }
