@@ -31,4 +31,5 @@ public class MessageConstant {
     public static final String CREATED_VEHICLE_MODEL_SUCCESS = "Vehicle model created successfully";
     public static final String DELETED_VEHICLE_MODEL_SUCCESS = "Vehicle model removed successfully.";
     public static final String VEHICLE_MODEL_LIST_SUCCESS = "Vehicle model list fetched successfully";
+    public static final String UPDATE_VEHICLE_MODEL_SUCCESS = "Vehicle model updated successfully";
 }
