@@ -10,5 +10,4 @@ public interface VehicleModelService {
     void deleteVehicleModel(String id);
     VehicleModel findByIdAndIsActiveTrue(String vehicleModelId);
     void update(VehicleModelUpdateDTO vehicleModelUpdateDTO, String id);
-    void duplicatedVehicleType(VehicleType vehicleType);
 }

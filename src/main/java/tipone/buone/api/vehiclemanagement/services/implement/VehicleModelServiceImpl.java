@@ -48,10 +48,8 @@ public class VehicleModelServiceImpl implements VehicleModelService {
     public void update(VehicleModelUpdateDTO vehicleModelUpdateDTO, String id){
         VehicleModel oldVehicleModel = findByIdAndIsActiveTrue(id);
 
-        if (vehicleModelUpdateDTO.getType() != null){
-            duplicatedVehicleType(vehicleModelUpdateDTO.getType());
+        if (vehicleModelUpdateDTO.getType() != null)
             oldVehicleModel.setType(vehicleModelUpdateDTO.getType());
-        }
         if (vehicleModelUpdateDTO.getCustomerId() != null){
             Customer customer = customerService.findByIdAndIsActiveTrue(vehicleModelUpdateDTO.getCustomerId());
             oldVehicleModel.setCustomer(customer);
@@ -62,14 +60,5 @@ public class VehicleModelServiceImpl implements VehicleModelService {
             oldVehicleModel.setName(vehicleModelUpdateDTO.getName());
 
         vehicleModelRepository.save(oldVehicleModel);
-    }
-
-    @Override
-    public void duplicatedVehicleType(VehicleType vehicleType) {
-        try {
-            VehicleType.valueOf(vehicleType.name());
-        }catch (IllegalArgumentException | NullPointerException e){
-            throw new AppException(ErrorCode.VALIDATION_ERROR);
-        }
     }
 }
