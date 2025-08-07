@@ -2,18 +2,27 @@ package tipone.buone.api.vehiclemanagement.services.implement;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import tipone.buone.api.vehiclemanagement.common.constants.Constant;
+import tipone.buone.api.vehiclemanagement.common.utils.Util;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.enums.VehicleType;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
+import tipone.buone.api.vehiclemanagement.models.dto.BaseSearchDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.VehicleModelDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.VehicleModelUpdateDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 import tipone.buone.api.vehiclemanagement.models.entities.VehicleModel;
 import tipone.buone.api.vehiclemanagement.models.mappers.VehicleModelMapper;
 import tipone.buone.api.vehiclemanagement.repositories.VehicleModelRepository;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
 import tipone.buone.api.vehiclemanagement.services.VehicleModelService;
+
+import java.util.List;
 
 @Slf4j
 @Service
@@ -60,5 +69,20 @@ public class VehicleModelServiceImpl implements VehicleModelService {
             oldVehicleModel.setName(vehicleModelUpdateDTO.getName());
 
         vehicleModelRepository.save(oldVehicleModel);
+    }
+
+    @Override
+    public PageListDTO<VehicleModelDTO> search(BaseSearchDTO<VehicleModelDTO> request) {
+        Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination(), Constant.VEHICLE_MODEL_SORT_FIELDS);
+        String keyword = Util.buildSearchKeyword(request.getSearchedBy());
+        Specification<VehicleModel> spec = Util.buildSearchSpec(
+                keyword,
+                Constant.VEHICLE_MODEL_SEARCH_FIELDS,
+                Constant.FETCH_RELATIONS_WITH_VEHICLE_MODEL,
+                "isActive"
+        );
+        Page<VehicleModel> page = vehicleModelRepository.findAll(spec, pageable);
+        List<VehicleModelDTO> rows = page.getContent().stream().map(vehicleModelMapper::toDTO).toList();
+        return new PageListDTO<>(rows, (int) page.getTotalElements());
     }
 }

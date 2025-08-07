@@ -40,6 +40,15 @@ public class Constant {
     public static final Set<String> FETCH_RELATIONS_WITH_CUSTOMER  = Set.of(
             "country"
     );
+    public static final Set<String> VEHICLE_MODEL_SORT_FIELDS = Set.of(
+            "code", "name", "type", "customer.fullName", "createdAt"
+    );
+    public static final Set<String> VEHICLE_MODEL_SEARCH_FIELDS = Set.of(
+            "code", "name", "type", "customer.fullName"
+    );
+    public static final Set<String> FETCH_RELATIONS_WITH_VEHICLE_MODEL = Set.of(
+            "customer"
+    );
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
     public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
     public static final String PHONE_REGEX = "^\\d{4,20}$";

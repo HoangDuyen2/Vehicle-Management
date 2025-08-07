@@ -58,11 +58,11 @@ public class Util {
                 .collect(Collectors.joining());
     }
 
-    public static Pageable toPageable(List<SortDTO> sortModels, PaginationDTO pagination) {
+    public static Pageable toPageable(List<SortDTO> sortModels, PaginationDTO pagination, Set<String> sortFields) {
         List<Sort.Order> orders = new ArrayList<>();
         if (sortModels != null) {
             for (SortDTO sort : sortModels) {
-                if (!Constant.CUSTOMER_SORT_FIELDS.contains(sort.getField())) {
+                if (!sortFields.contains(sort.getField())) {
                     throw new AppException(ErrorCode.VALIDATION_ERROR, "Invalid sort field: " + sort.getField());
                 }
                 Sort.Direction dir = Sort.Direction.fromString(sort.getSort().name());

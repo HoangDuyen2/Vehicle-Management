@@ -25,10 +25,11 @@ public class MessageConstant {
     public static final String TOKEN_REFRESH_SUCCESS = "Token refreshed successfully";
     public static final String CREATED_CUSTOMER_SUCCESS = "Customer created successfully";
     public static final String DELETED_CUSTOMER_SUCCESS = "Customer deleted successfully.";
-    public static final String DELETED_VEHICLE_MODEL_SUCCESS = "Vehicle model removed successfully.";
     public static final String FOUND_CUSTOMER_SUCCESS = "Customer fetched successfully";
     public static final String UPDATE_CUSTOMER_SUCCESS = "Customer updated successfully";
     public static final String CUSTOMER_LIST_SUCCESS = "Customer list fetched successfully.";
     public static final String CREATED_VEHICLE_MODEL_SUCCESS = "Vehicle model created successfully";
+    public static final String DELETED_VEHICLE_MODEL_SUCCESS = "Vehicle model removed successfully.";
+    public static final String VEHICLE_MODEL_LIST_SUCCESS = "Vehicle model list fetched successfully";
     public static final String UPDATE_VEHICLE_MODEL_SUCCESS = "Vehicle model updated successfully";
 }
