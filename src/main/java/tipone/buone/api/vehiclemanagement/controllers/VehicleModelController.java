@@ -25,7 +25,7 @@ public class VehicleModelController {
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.CREATED.value());
         apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
-        apiResponse.setMessage(MessageConstant.CREATED_CUSTOMER_SUCCESS);
+        apiResponse.setMessage(MessageConstant.CREATED_VEHICLE_MODEL_SUCCESS);
         return apiResponse;
     }
 
