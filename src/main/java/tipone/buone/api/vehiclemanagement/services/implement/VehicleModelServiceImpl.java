@@ -85,4 +85,11 @@ public class VehicleModelServiceImpl implements VehicleModelService {
         List<VehicleModelDTO> rows = page.getContent().stream().map(vehicleModelMapper::toDTO).toList();
         return new PageListDTO<>(rows, (int) page.getTotalElements());
     }
+
+    @Override
+    public VehicleModelDTO getVehicleModelDetail(String id) {
+        VehicleModel vehicleModel = vehicleModelRepository.findByIdWithCustomer(id)
+                .orElseThrow(()-> new AppException(ErrorCode.RESOURCE_NOT_FOUND,"Vehicle model"));
+        return vehicleModelMapper.toDTO(vehicleModel);
+    }
 }

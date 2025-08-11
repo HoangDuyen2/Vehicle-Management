@@ -67,4 +67,16 @@ public class VehicleModelController {
         apiResponse.setData(list);
         return apiResponse;
     }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @GetMapping("/{id}")
+    public ApiResponse getDetail(@PathVariable String id) {
+        VehicleModelDTO vehicleModelDTO = vehicleModelService.getVehicleModelDetail(id);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.FOUND_VEHICLE_MODEL_SUCCESS);
+        apiResponse.setData(vehicleModelDTO);
+        return apiResponse;
+    }
 }
