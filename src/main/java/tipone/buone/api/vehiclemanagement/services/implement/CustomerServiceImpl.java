@@ -59,6 +59,9 @@ public class CustomerServiceImpl implements CustomerService {
     public void deleteCustomer(String id) {
         Customer customer = findByIdAndIsActiveTrue(id);
         customer.setActive(false);
+        if (customer.getVehicleModels() != null) {
+            customer.getVehicleModels().forEach(vm -> vm.setActive(false));
+        }
         customerRepository.save(customer);
     }
 
