@@ -12,4 +12,5 @@ public interface VehicleModelService {
     VehicleModel findByIdAndIsActiveTrue(String vehicleModelId);
     void update(VehicleModelUpdateDTO vehicleModelUpdateDTO, String id);
     PageListDTO<VehicleModelDTO> search(BaseSearchDTO<VehicleModelDTO> request);
+    VehicleModelDTO getVehicleModelDetail(String id);
 }

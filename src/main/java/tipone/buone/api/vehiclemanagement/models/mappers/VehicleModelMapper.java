@@ -10,6 +10,7 @@ import tipone.buone.api.vehiclemanagement.models.entities.VehicleModel;
 public interface VehicleModelMapper {
     @Mapping(source = "customer.id", target = "customerId")
     @Mapping(source = "customer.fullName", target = "customerName")
+    @Mapping(source = "customer.email", target = "customerEmail")
     @Mapping(source = "customer.logoPath", target = "logoPath")
     VehicleModelDTO toDTO(VehicleModel vehicleModel);
 

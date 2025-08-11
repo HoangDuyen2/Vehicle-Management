@@ -74,6 +74,7 @@ public class Util {
 
     public static String buildSearchKeyword(String input) {
         if (input == null || input.isBlank()) return null;
+        input = input.trim();
         return "%" + input.toLowerCase()
                 .replace("\\", "\\\\")
                 .replace("%", "\\%")

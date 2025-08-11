@@ -35,4 +35,6 @@ public class VehicleModelDTO {
     private String customerName;
 
     private String logoPath;
+
+    private String customerEmail;
 }
