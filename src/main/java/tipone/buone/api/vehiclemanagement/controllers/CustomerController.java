@@ -84,4 +84,16 @@ public class CustomerController {
         apiResponse.setMessage(MessageConstant.UPDATE_CUSTOMER_SUCCESS);
         return apiResponse;
     }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @PostMapping("/search")
+    public ApiResponse searchCustomerSuggestionsByName(@Valid @RequestBody BaseSearchDTO<CustomerDTO> request) {
+        PageListDTO<CustomerDTO> list = customerService.searchCustomerSuggestionsByName(request);
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setCode(HttpStatus.OK.value());
+        apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
+        apiResponse.setMessage(MessageConstant.CUSTOMER_SEARCH_FOR_ADD_MODEL_SUCCESS);
+        apiResponse.setData(list);
+        return apiResponse;
+    }
 }

@@ -28,6 +28,7 @@ public class MessageConstant {
     public static final String FOUND_CUSTOMER_SUCCESS = "Customer fetched successfully";
     public static final String UPDATE_CUSTOMER_SUCCESS = "Customer updated successfully";
     public static final String CUSTOMER_LIST_SUCCESS = "Customer list fetched successfully.";
+    public static final String CUSTOMER_SEARCH_FOR_ADD_MODEL_SUCCESS = "Customer search for add model successfully";
     public static final String CREATED_VEHICLE_MODEL_SUCCESS = "Vehicle model created successfully";
     public static final String DELETED_VEHICLE_MODEL_SUCCESS = "Vehicle model removed successfully.";
     public static final String VEHICLE_MODEL_LIST_SUCCESS = "Vehicle model list fetched successfully";
