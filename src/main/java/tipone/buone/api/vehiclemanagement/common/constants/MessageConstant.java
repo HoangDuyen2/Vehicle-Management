@@ -9,6 +9,7 @@ public class MessageConstant {
     public static final String INVALID_TAX_NUMBER = "Tax number must be 12–20 characters long and can contain digits, spaces, and dashes.";
     public static final String INVALID_MODEL_CODE = "Model code must contain only uppercase letters and numbers(8-20 characters)";
     public static final String INVALID_MODEL_NAME = "Model name must contain only letters, numbers, spaces, hyphens and dots(minimum 3 characters)";
+    public static final String INVALID_WAREHOUSE_NAME = "The warehouse name must contain only letters and spaces, and be between 4 and 255 characters in length.";
     public static final String REFRESH_TOKEN_NOT_FOUND = "Refresh token [{}] does not exist";
     public static final String REFRESH_TOKEN_IS_REVOKED = "Refresh token [{}] is revoked";
     public static final String REFRESH_TOKEN_IS_EXPIRED = "Refresh token [{}] is expired";

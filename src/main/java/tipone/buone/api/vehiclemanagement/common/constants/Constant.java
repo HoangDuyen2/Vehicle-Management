@@ -12,7 +12,8 @@ public class Constant {
             Role.class, "ROL",
             Country.class, "COU",
             Customer.class, "CUS",
-            VehicleModel.class, "VHM"
+            VehicleModel.class, "VHM",
+            Warehouse.class, "WH"
     );
     public static final String DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
     public static final String TIMEZONE_VIETNAM = "Asia/Ho_Chi_Minh";
@@ -60,4 +61,4 @@ public class Constant {
     public static final String TAX_NUMBER_REGEX = "^(?!.* {2,})(?!.*--)(?![-\\s])[0-9\\-\\s]{12,20}(?<![-\\s])$";
     public static final String MODEL_CODE_REGEX = "^[A-Z0-9]{8,20}$";
     public static final String MODEL_NAME_REGEX = "^[A-Za-z0-9\\s.-]{3,}$";
-}
+    public static final String WAREHOUSE_NAME_REGEX = "^(?=.{4,255})(?! )[A-Za-z]+(?: [A-Za-z]+)*(?<! )$";}
