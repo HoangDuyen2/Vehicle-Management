@@ -33,10 +33,15 @@ public class Constant {
     public static final Set<String> CUSTOMER_SORT_FIELDS = Set.of(
             "id","fullName", "email", "address", "taxNumber", "phone", "country.dial", "createdAt"
     );
+    public static final Set<String> CUSTOMER_SORT_FIELDS_FOR_MODEL  = Set.of(
+            "fullName"
+    );
     public static final Set<String> CUSTOMER_SEARCH_FIELDS = Set.of(
             "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
     );
-
+    public static final Set<String> CUSTOMER_SEARCH_FIELDS_FOR_MODEL = Set.of(
+            "fullName"
+    );
     public static final Set<String> FETCH_RELATIONS_WITH_CUSTOMER  = Set.of(
             "country"
     );

@@ -15,4 +15,5 @@ public interface CustomerService {
     void update(String customerId, CustomerUpdateDTO customerUpdateDTO);
     Customer findByIdAndIsActiveTrue(String customerId);
     PageListDTO<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request);
+    PageListDTO<CustomerDTO> searchCustomerSuggestionsByName(BaseSearchDTO<CustomerDTO> request);
 }
