@@ -59,6 +59,9 @@ public class CustomerServiceImpl implements CustomerService {
     public void deleteCustomer(String id) {
         Customer customer = findByIdAndIsActiveTrue(id);
         customer.setActive(false);
+        if (customer.getVehicleModels() != null) {
+            customer.getVehicleModels().forEach(vm -> vm.setActive(false));
+        }
         customerRepository.save(customer);
     }
 
@@ -118,11 +121,26 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public PageListDTO<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request) {
-        Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination());
+        Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination(), Constant.CUSTOMER_SORT_FIELDS);
         String keyword = Util.buildSearchKeyword(request.getSearchedBy());
         Specification<Customer> spec = Util.buildSearchSpec(
                 keyword,
                 Constant.CUSTOMER_SEARCH_FIELDS,
+                Constant.FETCH_RELATIONS_WITH_CUSTOMER,
+                "isActive"
+        );
+        Page<Customer> page = customerRepository.findAll(spec, pageable);
+        List<CustomerDTO> rows = page.getContent().stream().map(customerMapper::toDTO).toList();
+        return new PageListDTO<>(rows, (int) page.getTotalElements());
+    }
+
+    @Override
+    public PageListDTO<CustomerDTO> searchCustomerSuggestionsByName(BaseSearchDTO<CustomerDTO> request) {
+        Pageable pageable = Util.toPageable(request.getSortedBy(), request.getPagination(), Constant.CUSTOMER_SORT_FIELDS_FOR_MODEL);
+        String keyword = Util.buildSearchKeyword(request.getSearchedBy());
+        Specification<Customer> spec = Util.buildSearchSpec(
+                keyword,
+                Constant.CUSTOMER_SEARCH_FIELDS_FOR_MODEL,
                 Constant.FETCH_RELATIONS_WITH_CUSTOMER,
                 "isActive"
         );

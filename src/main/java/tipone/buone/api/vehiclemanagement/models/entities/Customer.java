@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import tipone.buone.api.vehiclemanagement.common.base.BaseEntity;
 
+import java.util.Set;
+
 @Entity(name = "customers")
 @Setter
 @Getter
@@ -26,10 +28,16 @@ public class Customer extends BaseEntity {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String address;
 
+    @Column(name = "logo_path", columnDefinition = "TEXT")
+    private String logoPath;
+
     @Column(name = "is_active")
     private boolean isActive;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "country_id", nullable = false)
     private Country country;
+
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Set<VehicleModel> vehicleModels;
 }

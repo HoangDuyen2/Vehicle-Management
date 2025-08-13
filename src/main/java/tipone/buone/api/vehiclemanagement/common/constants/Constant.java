@@ -11,7 +11,9 @@ public class Constant {
             RefreshToken.class, "RTK",
             Role.class, "ROL",
             Country.class, "COU",
-            Customer.class, "CUS"
+            Customer.class, "CUS",
+            VehicleModel.class, "VHM",
+            Warehouse.class, "WH"
     );
     public static final String DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
     public static final String TIMEZONE_VIETNAM = "Asia/Ho_Chi_Minh";
@@ -32,15 +34,31 @@ public class Constant {
     public static final Set<String> CUSTOMER_SORT_FIELDS = Set.of(
             "id","fullName", "email", "address", "taxNumber", "phone", "country.dial", "createdAt"
     );
+    public static final Set<String> CUSTOMER_SORT_FIELDS_FOR_MODEL  = Set.of(
+            "fullName"
+    );
     public static final Set<String> CUSTOMER_SEARCH_FIELDS = Set.of(
             "id","fullName", "email", "address", "taxNumber", "phone", "country.dial"
     );
-
+    public static final Set<String> CUSTOMER_SEARCH_FIELDS_FOR_MODEL = Set.of(
+            "fullName"
+    );
     public static final Set<String> FETCH_RELATIONS_WITH_CUSTOMER  = Set.of(
             "country"
+    );
+    public static final Set<String> VEHICLE_MODEL_SORT_FIELDS = Set.of(
+            "code", "name", "type", "customer.fullName", "createdAt"
+    );
+    public static final Set<String> VEHICLE_MODEL_SEARCH_FIELDS = Set.of(
+            "code", "name", "type", "customer.fullName"
+    );
+    public static final Set<String> FETCH_RELATIONS_WITH_VEHICLE_MODEL = Set.of(
+            "customer"
     );
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
     public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
     public static final String PHONE_REGEX = "^\\d{4,20}$";
     public static final String TAX_NUMBER_REGEX = "^(?!.* {2,})(?!.*--)(?![-\\s])[0-9\\-\\s]{12,20}(?<![-\\s])$";
-}
+    public static final String MODEL_CODE_REGEX = "^[A-Z0-9]{8,20}$";
+    public static final String MODEL_NAME_REGEX = "^[A-Za-z0-9\\s.-]{3,}$";
+    public static final String WAREHOUSE_NAME_REGEX = "^(?=.{4,255})(?! )[A-Za-z]+(?: [A-Za-z]+)*(?<! )$";}
