@@ -36,4 +36,6 @@ public class CustomerDTO {
 
     @NotBlankOrEmpty(fieldName = "Code")
     private String code;
+
+    private String logoPath;
 }

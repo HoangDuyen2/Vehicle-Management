@@ -5,8 +5,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import tipone.buone.api.vehiclemanagement.common.base.ApiResponse;
 import tipone.buone.api.vehiclemanagement.common.constants.MessageConstant;
 import tipone.buone.api.vehiclemanagement.models.dto.BaseSearchDTO;
@@ -27,9 +29,9 @@ public class CustomerController {
     @Operation(
             summary = "Create a new customer",
             description = "Adds a new customer to the system.")
-    @PostMapping
-    public ApiResponse add(@Valid @RequestBody CustomerDTO customerDTO){
-        customerService.add(customerDTO);
+    @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
+    public ApiResponse add(@Valid @RequestPart CustomerDTO customerDTO, @RequestPart MultipartFile logoFile){
+        customerService.add(customerDTO, logoFile);
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.CREATED.value());
         apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
@@ -76,8 +78,8 @@ public class CustomerController {
     @Operation(
             summary = "Update a new customer",
             description = "Update a new customer to the system.")
-    public ApiResponse update(@PathVariable String id, @Valid @RequestBody CustomerUpdateDTO customerUpdateDTO){
-        customerService.update(id, customerUpdateDTO);
+    public ApiResponse update(@PathVariable String id, @Valid @RequestPart(required = false) CustomerUpdateDTO customerUpdateDTO, @RequestPart(required = false) MultipartFile logoFile) {
+        customerService.update(id, customerUpdateDTO, logoFile);
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.OK.value());
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());

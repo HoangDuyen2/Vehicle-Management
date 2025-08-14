@@ -6,6 +6,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.common.utils.Util;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
@@ -20,6 +21,7 @@ import tipone.buone.api.vehiclemanagement.models.mappers.CustomerMapper;
 import tipone.buone.api.vehiclemanagement.repositories.CustomerRepository;
 import tipone.buone.api.vehiclemanagement.services.CountryService;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
+import tipone.buone.api.vehiclemanagement.services.ImageService;
 import tipone.buone.api.vehiclemanagement.specifications.CustomerSpecification;
 
 import java.util.List;
@@ -32,16 +34,20 @@ public class CustomerServiceImpl implements CustomerService {
     private final CustomerRepository customerRepository;
     private final CountryService countryService;
     private final CustomerMapper customerMapper;
+    private final ImageService imageService;
 
     @Override
-    public void add(CustomerDTO customerDTO) {
+    public void add(CustomerDTO customerDTO, MultipartFile logoFile) {
         if (existsByEmail(customerDTO.getEmail()))
             throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Email");
         if (existsByPhone(customerDTO.getPhone()))
             throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Phone");
+        String logoPath = imageService.imagePath(logoFile);
         Country country = countryService.findByCodeAndDial(customerDTO.getCode(), customerDTO.getDial());
         Customer customer = customerMapper.mapCustomerDTOToEntity(customerDTO, country);
         customer.setActive(true);
+        if (logoPath != null)
+            customer.setLogoPath(logoPath);
         customerRepository.save(customer);
     }
 
@@ -73,42 +79,34 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void update(String customerId, CustomerUpdateDTO customerUpdateDTO) {
+    public void update(String customerId, CustomerUpdateDTO customerUpdateDTO, MultipartFile logoFile) {
         Customer oldCustomer = findByIdAndIsActiveTrue(customerId);
         Country oldCountry = oldCustomer.getCountry();
-        Specification<Customer> spec = CustomerSpecification.checkDuplicateFields(
-                customerId,
-                customerUpdateDTO.getEmail(),
-                customerUpdateDTO.getPhone());
-        List<Customer> results = customerRepository.findAll(spec);
-        for (Customer customer : results) {
-            if (Objects.equals(customerUpdateDTO.getEmail(), customer.getEmail())){
-                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
+         if (customerUpdateDTO != null){
+            Specification<Customer> spec = CustomerSpecification.checkDuplicateFields(
+                    customerId,
+                    customerUpdateDTO.getEmail(),
+                    customerUpdateDTO.getPhone());
+            List<Customer> results = customerRepository.findAll(spec);
+            for (Customer customer : results) {
+                if (Objects.equals(customerUpdateDTO.getEmail(), customer.getEmail())){
+                    throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's email");
+                }
+                if (Objects.equals(customerUpdateDTO.getPhone(), customer.getPhone())){
+                    throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone number");
+                }
             }
-            if (Objects.equals(customerUpdateDTO.getPhone(), customer.getPhone())){
-                throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS, "Customer's phone number");
+            customerMapper.updateCustomerFromDto(customerUpdateDTO, oldCustomer);
+            if (customerUpdateDTO.getDial() != null || customerUpdateDTO.getCode() != null) {
+                String newDial = customerUpdateDTO.getDial() != null ? customerUpdateDTO.getDial() : oldCountry.getDial();
+                String newCode = customerUpdateDTO.getCode() != null ? customerUpdateDTO.getCode() : oldCountry.getCode();
+                Country newCountry = countryService.findByCodeAndDial(newCode, newDial);
+                oldCustomer.setCountry(newCountry);
             }
         }
-        if (customerUpdateDTO.getFullName() != null) {
-            oldCustomer.setFullName(customerUpdateDTO.getFullName());
-        }
-        if (customerUpdateDTO.getEmail() != null) {
-            oldCustomer.setEmail(customerUpdateDTO.getEmail());
-        }
-        if (customerUpdateDTO.getTaxNumber() != null) {
-            oldCustomer.setTaxNumber(customerUpdateDTO.getTaxNumber());
-        }
-        if (customerUpdateDTO.getPhone() != null) {
-            oldCustomer.setPhone(customerUpdateDTO.getPhone());
-        }
-        if (customerUpdateDTO.getAddress() != null) {
-            oldCustomer.setAddress(customerUpdateDTO.getAddress());
-        }
-        if (customerUpdateDTO.getDial() != null || customerUpdateDTO.getCode() != null) {
-            String newDial = customerUpdateDTO.getDial() != null ? customerUpdateDTO.getDial() : oldCountry.getDial();
-            String newCode = customerUpdateDTO.getCode() != null ? customerUpdateDTO.getCode() : oldCountry.getCode();
-            Country newCountry = countryService.findByCodeAndDial(newCode, newDial);
-            oldCustomer.setCountry(newCountry);
+        if (!Objects.equals(logoFile.getOriginalFilename(), "")){
+            imageService.deleteImage(Util.getImageIdFromUrl(oldCustomer.getLogoPath()));
+            oldCustomer.setLogoPath(imageService.imagePath(logoFile));
         }
         customerRepository.save(oldCustomer);
     }
