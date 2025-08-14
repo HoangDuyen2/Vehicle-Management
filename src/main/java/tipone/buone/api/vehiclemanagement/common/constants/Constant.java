@@ -57,8 +57,10 @@ public class Constant {
     );
     public static final String EMAIL_REGEX = "^[a-zA-Z0-9._]+@[a-zA-Z0-9.]+\\.[a-zA-Z]{2,}$";
     public static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,50}$";
+    public static final String CUSTOMER_NAME_REGEX = "^(?=.{3,500}$)[a-zA-Z0-9]+( [a-zA-Z0-9]+)*$";
     public static final String PHONE_REGEX = "^\\d{4,20}$";
-    public static final String TAX_NUMBER_REGEX = "^(?!.* {2,})(?!.*--)(?![-\\s])[0-9\\-\\s]{12,20}(?<![-\\s])$";
+    public static final String TAX_NUMBER_REGEX = "^(?=.{5,20}$)[0-9]+(-[0-9]+)*$";
     public static final String MODEL_CODE_REGEX = "^[A-Z0-9]{8,20}$";
     public static final String MODEL_NAME_REGEX = "^[A-Za-z0-9\\s.-]{3,}$";
-    public static final String WAREHOUSE_NAME_REGEX = "^(?=.{4,255})(?! )[A-Za-z]+(?: [A-Za-z]+)*(?<! )$";}
+    public static final String WAREHOUSE_NAME_REGEX = "^(?=.{4,255})(?! )[A-Za-z]+(?: [A-Za-z]+)*(?<! )$";
+}

@@ -15,7 +15,7 @@ import tipone.buone.api.vehiclemanagement.validators.annotations.NotBlankOrEmpty
 @NoArgsConstructor
 public class CustomerUpdateDTO {
     
-    @NotBlankOrEmptyOptional(fieldName = "Full name")
+    @Pattern(regexp = Constant.CUSTOMER_NAME_REGEX, message = MessageConstant.INVALID_CUSTOMER_NAME)
     private String fullName;
 
     @Pattern(regexp = Constant.EMAIL_REGEX, message = MessageConstant.INVALID_EMAIL)

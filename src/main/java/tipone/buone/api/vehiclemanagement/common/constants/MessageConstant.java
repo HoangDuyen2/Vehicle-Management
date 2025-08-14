@@ -5,8 +5,9 @@ public class MessageConstant {
 
     public static final String INVALID_EMAIL = "Email cannot be empty and must be valid.";
     public static final String INVALID_PASSWORD = "Password must be 8–50 chars with uppercase, lowercase and number.";
+    public static final String INVALID_CUSTOMER_NAME = "Customer name must be between 3-500 characters and contain only letters, numbers and spaces.";
     public static final String INVALID_PHONE = "Phone number must contain only digits and be 4–20 characters long.";
-    public static final String INVALID_TAX_NUMBER = "Tax number must be 12–20 characters long and can contain digits, spaces, and dashes.";
+    public static final String INVALID_TAX_NUMBER = "Tax number must be 5–20 characters long and can contain digits and hyphens.";
     public static final String INVALID_MODEL_CODE = "Model code must contain only uppercase letters and numbers(8-20 characters)";
     public static final String INVALID_MODEL_NAME = "Model name must contain only letters, numbers, spaces, hyphens and dots(minimum 3 characters)";
     public static final String INVALID_WAREHOUSE_NAME = "The warehouse name must contain only letters and spaces, and be between 4 and 255 characters in length.";
