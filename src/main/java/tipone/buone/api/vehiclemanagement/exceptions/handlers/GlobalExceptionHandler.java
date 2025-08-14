@@ -8,11 +8,14 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
 import tipone.buone.api.vehiclemanagement.common.base.ExceptionResponse;
 import org.springframework.security.access.AccessDeniedException;
+
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.HashMap;
@@ -48,6 +51,16 @@ public class GlobalExceptionHandler {
         } else {
             return buildResponseEntity(ErrorCode.VALIDATION_ERROR, request.getRequestURI(), ErrorCode.VALIDATION_ERROR.getMessage());
         }
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ExceptionResponse> handleMaxUploadFileException(MaxUploadSizeExceededException exception, HttpServletRequest request){
+        return buildResponseEntity(ErrorCode.IMAGE_SIZE_EXCEEDED, request.getRequestURI(),ErrorCode.IMAGE_SIZE_EXCEEDED.getMessage());
+    }
+
+    @ExceptionHandler(IOException.class)
+    public ResponseEntity<ExceptionResponse> handleIOException(IOException exception, HttpServletRequest request){
+        return buildResponseEntity(ErrorCode.FILE_READ_ERROR, request.getRequestURI(), ErrorCode.FILE_READ_ERROR.getMessage());
     }
 
     private ResponseEntity<ExceptionResponse> buildResponseEntity(ErrorCode errorCode, String path, Object message) {
