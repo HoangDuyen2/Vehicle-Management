@@ -8,12 +8,12 @@ import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 
 public interface CustomerService {
-    void add(CustomerDTO customerDTO, MultipartFile logoFile);
+    void add(CustomerDTO customerDTO, MultipartFile logoFile) throws Exception;
     boolean existsByEmail(String email);
     boolean existsByPhone(String phone);
     void deleteCustomer(String id);
     CustomerDTO getCustomerDetail(String id);
-    void update(String customerId, CustomerUpdateDTO customerUpdateDTO, MultipartFile logoFile);
+    void update(String customerId, CustomerUpdateDTO customerUpdateDTO, MultipartFile logoFile) throws Exception;
     Customer findByIdAndIsActiveTrue(String customerId);
     PageListDTO<CustomerDTO> search(BaseSearchDTO<CustomerDTO> request);
     PageListDTO<CustomerDTO> searchCustomerSuggestionsByName(BaseSearchDTO<CustomerDTO> request);

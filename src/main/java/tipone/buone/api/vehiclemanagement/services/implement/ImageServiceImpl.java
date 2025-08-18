@@ -9,7 +9,6 @@ import tipone.buone.api.vehiclemanagement.services.CloudinaryService;
 import tipone.buone.api.vehiclemanagement.services.ImageService;
 
 import java.io.IOException;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -18,7 +17,7 @@ public class ImageServiceImpl implements ImageService {
 
     @Override
     public String imagePath(MultipartFile multipartFile){
-        if (!Objects.equals(multipartFile.getOriginalFilename(), "")){
+        if (multipartFile != null){
             if (isValidSuffixImage(multipartFile)){
                 try {
                     return cloudinaryService.uploadFile(multipartFile);
