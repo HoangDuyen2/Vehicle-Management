@@ -23,6 +23,7 @@ import tipone.buone.api.vehiclemanagement.services.CountryService;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
 import tipone.buone.api.vehiclemanagement.services.ImageService;
 import tipone.buone.api.vehiclemanagement.specifications.CustomerSpecification;
+import tipone.buone.api.vehiclemanagement.validators.ValidationFields;
 
 import java.util.List;
 import java.util.Objects;
@@ -35,9 +36,11 @@ public class CustomerServiceImpl implements CustomerService {
     private final CountryService countryService;
     private final CustomerMapper customerMapper;
     private final ImageService imageService;
+    private final ValidationFields validationFields;
 
     @Override
-    public void add(CustomerDTO customerDTO, MultipartFile logoFile) {
+    public void add(CustomerDTO customerDTO, MultipartFile logoFile) throws Exception {
+        validationFields.validateAndThrow(customerDTO, "customerDTO", this.getClass(), "add", CustomerDTO.class, MultipartFile.class);
         if (existsByEmail(customerDTO.getEmail()))
             throw new AppException(ErrorCode.RESOURCE_ALREADY_EXISTS,"Email");
         if (existsByPhone(customerDTO.getPhone()))
@@ -79,11 +82,12 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void update(String customerId, CustomerUpdateDTO customerUpdateDTO, MultipartFile logoFile) {
+    public void update(String customerId, CustomerUpdateDTO customerUpdateDTO, MultipartFile logoFile) throws Exception {
         Customer oldCustomer = findByIdAndIsActiveTrue(customerId);
         Country oldCountry = oldCustomer.getCountry();
          if (customerUpdateDTO != null){
-            Specification<Customer> spec = CustomerSpecification.checkDuplicateFields(
+             validationFields.validateAndThrow(customerUpdateDTO,"customerUpdateDTO", this.getClass(),"update", String.class, CustomerUpdateDTO.class, MultipartFile.class);
+             Specification<Customer> spec = CustomerSpecification.checkDuplicateFields(
                     customerId,
                     customerUpdateDTO.getEmail(),
                     customerUpdateDTO.getPhone());
@@ -104,7 +108,7 @@ public class CustomerServiceImpl implements CustomerService {
                 oldCustomer.setCountry(newCountry);
             }
         }
-        if (!Objects.equals(logoFile.getOriginalFilename(), "")){
+        if (logoFile != null){
             imageService.deleteImage(Util.getImageIdFromUrl(oldCustomer.getLogoPath()));
             oldCustomer.setLogoPath(imageService.imagePath(logoFile));
         }

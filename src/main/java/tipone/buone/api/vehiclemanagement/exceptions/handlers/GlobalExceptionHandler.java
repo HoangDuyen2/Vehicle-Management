@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 import tipone.buone.api.vehiclemanagement.common.constants.Constant;
 import tipone.buone.api.vehiclemanagement.enums.ErrorCode;
 import tipone.buone.api.vehiclemanagement.exceptions.AppException;
@@ -53,8 +54,8 @@ public class GlobalExceptionHandler {
         }
     }
 
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<ExceptionResponse> handleMaxUploadFileException(MaxUploadSizeExceededException exception, HttpServletRequest request){
+    @ExceptionHandler({MaxUploadSizeExceededException.class, MultipartException.class})
+    public ResponseEntity<ExceptionResponse> handleMaxUploadFileException(Exception exception, HttpServletRequest request){
         return buildResponseEntity(ErrorCode.IMAGE_SIZE_EXCEEDED, request.getRequestURI(),ErrorCode.IMAGE_SIZE_EXCEEDED.getMessage());
     }
 

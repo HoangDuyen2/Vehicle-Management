@@ -16,6 +16,7 @@ import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.dto.pagination.PageListDTO;
 import tipone.buone.api.vehiclemanagement.services.CustomerService;
+import tipone.buone.api.vehiclemanagement.services.JsonService;
 
 @RestController
 @RequestMapping("/customers")
@@ -23,6 +24,7 @@ import tipone.buone.api.vehiclemanagement.services.CustomerService;
 @Tag(name = "Customer Management", description = "APIs to handle customer's features")
 public class CustomerController {
     private final CustomerService customerService;
+    private final JsonService jsonService;
 
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAuthority('ADMIN')")
@@ -30,8 +32,10 @@ public class CustomerController {
             summary = "Create a new customer",
             description = "Adds a new customer to the system.")
     @PostMapping(consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
-    public ApiResponse add(@Valid @RequestPart CustomerDTO customerDTO, @RequestPart MultipartFile logoFile){
-        customerService.add(customerDTO, logoFile);
+    public ApiResponse add(@RequestPart String customerDTO, @RequestPart (required = false) MultipartFile logoFile)
+            throws Exception {
+        CustomerDTO dto = jsonService.parseDTO(customerDTO, CustomerDTO.class);
+        customerService.add(dto, logoFile);
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.CREATED.value());
         apiResponse.setStatus(HttpStatus.CREATED.getReasonPhrase());
@@ -73,13 +77,17 @@ public class CustomerController {
         return apiResponse;
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping(value = "/{id}", consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
     @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(
             summary = "Update a new customer",
             description = "Update a new customer to the system.")
-    public ApiResponse update(@PathVariable String id, @Valid @RequestPart(required = false) CustomerUpdateDTO customerUpdateDTO, @RequestPart(required = false) MultipartFile logoFile) {
-        customerService.update(id, customerUpdateDTO, logoFile);
+    public ApiResponse update(@PathVariable String id, @RequestPart(required = false) String customerUpdateDTO,
+                              @RequestPart(required = false) MultipartFile logoFile) throws Exception {
+        CustomerUpdateDTO dto = (customerUpdateDTO != null)
+                ? jsonService.parseDTO(customerUpdateDTO, CustomerUpdateDTO.class)
+                : null;
+        customerService.update(id, dto, logoFile);
         ApiResponse apiResponse = new ApiResponse();
         apiResponse.setCode(HttpStatus.OK.value());
         apiResponse.setStatus(HttpStatus.OK.getReasonPhrase());
