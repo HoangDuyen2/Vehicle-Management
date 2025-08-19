@@ -2,11 +2,14 @@ package tipone.buone.api.vehiclemanagement.models.mappers;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 import tipone.buone.api.vehiclemanagement.models.dto.CustomerDTO;
+import tipone.buone.api.vehiclemanagement.models.dto.CustomerUpdateDTO;
 import tipone.buone.api.vehiclemanagement.models.entities.Country;
 import tipone.buone.api.vehiclemanagement.models.entities.Customer;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface CustomerMapper {
     @Mapping(source = "country.dial", target = "dial")
     @Mapping(source = "country.code", target = "code")
@@ -24,4 +27,6 @@ public interface CustomerMapper {
             customer.setCountry(country);
         return customer;
     }
+
+    void updateCustomerFromDto(CustomerUpdateDTO customerUpdateDTO, @MappingTarget Customer entity);
 }

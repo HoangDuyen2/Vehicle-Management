@@ -1,5 +1,6 @@
 package tipone.buone.api.vehiclemanagement.models.dto;
 
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,7 +17,8 @@ import tipone.buone.api.vehiclemanagement.validators.annotations.NotBlankOrEmpty
 public class CustomerDTO {
     private String id;
 
-    @NotBlankOrEmpty(fieldName =  "Full name")
+    @NotNull(message = MessageConstant.INVALID_CUSTOMER_NAME)
+    @Pattern(regexp = Constant.CUSTOMER_NAME_REGEX, message = MessageConstant.INVALID_CUSTOMER_NAME)
     private String fullName;
 
     @Pattern(regexp = Constant.EMAIL_REGEX, message = MessageConstant.INVALID_EMAIL)
@@ -36,4 +38,6 @@ public class CustomerDTO {
 
     @NotBlankOrEmpty(fieldName = "Code")
     private String code;
+
+    private String logoPath;
 }
