@@ -40,6 +40,9 @@ public class ImageServiceImpl implements ImageService {
 
     @Override
     public boolean deleteImage(String imageId) {
+        if (imageId == null || imageId.trim().isEmpty()) {
+            return true;
+        }
         try {
             cloudinaryService.deleteFile(imageId);
             return true;
